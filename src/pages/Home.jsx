@@ -21,7 +21,7 @@ function Section({ title, link, children }) {
 export default function Home() {
   const deals = products.filter((p) => p.compareAtPriceKobo).slice(0, 4)
   const bestsellers = [...products].sort((a, b) => b.rating.count - a.rating.count).slice(0, 8)
-  const heroItems = [pick('volt-x12-pro'), pick('soundcore-max'), pick('pulse-watch-5')]
+  const heroItems = [pick('samsung-galaxy-s24-ultra-256gb'), pick('sony-wh-1000xm3-noise-cancelling-headphones'), pick('apple-watch-gps-45mm')]
 
   return (
     <>

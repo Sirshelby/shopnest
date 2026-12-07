@@ -1,6 +1,8 @@
 # ShopNest: React + Tailwind e-commerce store
 
-A full e-commerce storefront built with **React 19**, **Tailwind CSS v4**, **React Router** and **Vite**, with an **AI shopping assistant** powered by Claude. It started from the [SuperSimpleDev ecommerce project](https://github.com/SuperSimpleDev/ecommerce-project) as a reference (the product catalog and images come from there) and was redesigned with a modern, store-style layout.
+A full e-commerce storefront built with **React 19**, **Tailwind CSS v4**, **React Router** and **Vite**, with an **AI shopping assistant** powered by Claude. It started from the [SuperSimpleDev ecommerce project](https://github.com/SuperSimpleDev/ecommerce-project) as a reference and was redesigned with a modern, store-style layout.
+
+The catalog is real-brand electronics and gadgets (Samsung, Apple, Tecno, Infinix, Sony, JBL, Oraimo and more) priced in naira. Prices are demo prices. Product photos load from Wikimedia Commons (credited on the /credits page); if a photo cannot load, the store falls back to a local illustration in `public/images/products/`.
 
 ## Features
 
