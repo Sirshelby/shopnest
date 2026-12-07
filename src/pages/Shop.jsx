@@ -16,7 +16,8 @@ const priceRanges = [
   { id: 'u50k', label: 'Under ₦50,000', test: (k) => k < 50_000 * N },
   { id: '50-200k', label: '₦50,000 to ₦200,000', test: (k) => k >= 50_000 * N && k < 200_000 * N },
   { id: '200-500k', label: '₦200,000 to ₦500,000', test: (k) => k >= 200_000 * N && k < 500_000 * N },
-  { id: 'o500k', label: '₦500,000 & above', test: (k) => k >= 500_000 * N },
+  { id: '500k-1m', label: '₦500,000 to ₦1,000,000', test: (k) => k >= 500_000 * N && k < 1_000_000 * N },
+  { id: 'o1m', label: '₦1,000,000 & above', test: (k) => k >= 1_000_000 * N },
 ]
 
 export default function Shop() {

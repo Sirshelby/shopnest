@@ -69,7 +69,7 @@ export default function Home() {
         <div className="grid gap-4 lg:grid-cols-5">
           <div className="flex flex-col justify-between rounded-2xl bg-gradient-to-br from-accent-600 to-accent-700 p-6 text-white lg:col-span-1">
             <BadgePercent className="size-10" />
-            <div><p className="text-2xl font-extrabold leading-tight">Up to 16% off</p><p className="mt-1 text-sm text-white">Limited-time prices on top gadgets.</p></div>
+            <div><p className="text-2xl font-extrabold leading-tight">Up to 29% off</p><p className="mt-1 text-sm text-white">Limited-time prices on top gadgets.</p></div>
             <Link to="/shop?deals=1" className="btn mt-4 bg-white text-accent-700 hover:bg-accent-50">Shop deals</Link>
           </div>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:col-span-4">
