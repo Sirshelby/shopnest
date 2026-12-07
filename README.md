@@ -29,9 +29,18 @@ npm run build
 npm start                 # serves the built site and the API on http://localhost:3001
 ```
 
+### Deploy to Netlify
+
+The repo is ready for Netlify (`netlify.toml`): the site is built with `npm run build` and the chatbot API runs as Netlify Functions in `netlify/functions/` (`/api/chat` and `/api/health`).
+
+1. In Netlify, choose **Add new project → Import an existing project**, pick GitHub and this repo. The build settings are read from `netlify.toml`.
+2. Optional, for the Claude-powered chatbot: under **Project configuration → Environment variables**, add `ANTHROPIC_API_KEY`, then redeploy.
+
+Without the key the site works fully and the chatbot runs in basic mode.
+
 ### AI assistant
 
-The chatbot calls `POST /api/chat` on the small Express server in `server/index.js`, so the API key never reaches the browser. It uses `claude-opus-5-5` (override with `CHAT_MODEL`), low effort for quick replies, prompt caching on the catalog and server-side refusal fallbacks. Without a key the widget shows "Basic mode" and answers with a local keyword and budget search (`src/lib/localAssistant.js`).
+The chatbot calls `POST /api/chat` (Express locally, a Netlify Function in production; shared logic in `server/chat.js`), so the API key never reaches the browser. It uses `claude-opus-5-5` (override with `CHAT_MODEL`), low effort for quick replies, prompt caching on the catalog and server-side refusal fallbacks. Without a key the widget shows "Basic mode" and answers with a local keyword and budget search (`src/lib/localAssistant.js`).
 
 ## How data is stored
 
@@ -40,7 +49,9 @@ This is a front-end demo, so accounts, carts and orders are stored in the browse
 ## Project structure
 
 ```
-server/index.js          Express API (AI chat) + static hosting
+server/chat.js           Chatbot logic (shared)
+server/index.js          Express server for local dev / Node hosting
+netlify/functions/       Netlify Functions for /api/chat and /api/health
 src/data/products.js     Product catalog
 src/lib/                 db (mock backend), shipping/totals, formatting, offline assistant
 src/context/             Auth, Cart and Toast providers
