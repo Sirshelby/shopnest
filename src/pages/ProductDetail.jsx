@@ -1,0 +1,78 @@
+import { useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { ChevronRight, Truck, RotateCcw, ShieldCheck, Check, Heart } from 'lucide-react'
+import { products } from '../data/products'
+import { useCart } from '../context/CartContext'
+import { useToast } from '../context/ToastContext'
+import Rating from '../components/Rating'
+import Price from '../components/Price'
+import QuantityStepper from '../components/QuantityStepper'
+import ProductCard from '../components/ProductCard'
+import NotFound from './NotFound'
+import { addDays, formatDate } from '../lib/format'
+
+export default function ProductDetail() {
+  const { slug } = useParams()
+  const product = products.find((p) => p.slug === slug)
+  const [qty, setQty] = useState(1)
+  const { add } = useCart()
+  const toast = useToast()
+  const navigate = useNavigate()
+  if (!product) return <NotFound />
+
+  const related = products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4)
+  const lowStock = product.stock <= 5
+  const onAdd = () => { add(product.id, qty); toast(`Added ${qty} × "${product.name}" to cart`) }
+  const onBuy = () => { add(product.id, qty); navigate('/cart') }
+
+  return (
+    <div className="container-page py-6">
+      <nav className="mb-6 flex flex-wrap items-center gap-1 text-sm text-slate-500" aria-label="Breadcrumb">
+        <Link to="/" className="hover:text-brand-600">Home</Link><ChevronRight className="size-4" />
+        <Link to={`/shop?category=${encodeURIComponent(product.category)}`} className="hover:text-brand-600">{product.category}</Link><ChevronRight className="size-4" />
+        <span className="truncate text-slate-700">{product.name}</span>
+      </nav>
+
+      <div className="grid gap-8 lg:grid-cols-12">
+        <div className="card relative grid aspect-square place-items-center p-10 lg:col-span-6">
+          <img src={product.image} alt={product.name} className="max-h-full w-full object-contain" />
+          <button className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-white text-slate-500 shadow ring-1 ring-slate-200 hover:text-red-500" aria-label="Save to wishlist"><Heart className="size-5" /></button>
+        </div>
+
+        <div className="lg:col-span-6">
+          <p className="text-sm font-semibold uppercase tracking-wide text-brand-600">{product.category}</p>
+          <h1 className="mt-2 text-2xl font-bold leading-snug text-slate-900 sm:text-3xl">{product.name}</h1>
+          <div className="mt-3 flex items-center gap-3"><Rating stars={product.rating.stars} size="lg" /><span className="text-sm text-slate-500">{product.rating.stars} · {product.rating.count.toLocaleString()} ratings</span></div>
+          {product.bestseller && <span className="mt-3 inline-block rounded-md bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-800">#1 Bestseller in {product.category}</span>}
+
+          <div className="mt-6 border-t border-slate-200 pt-6"><Price product={product} large /><p className="mt-1 text-xs text-slate-500">Taxes calculated at checkout.</p></div>
+          <p className="mt-5 leading-relaxed text-slate-600">{product.description}</p>
+          <ul className="mt-4 space-y-2">
+            {product.features.map((f) => <li key={f} className="flex items-start gap-2 text-sm text-slate-700"><Check className="mt-0.5 size-4 shrink-0 text-emerald-500" />{f}</li>)}
+          </ul>
+
+          <div className="card mt-6 space-y-4 p-5">
+            <p className={`text-sm font-semibold ${lowStock ? 'text-red-600' : 'text-emerald-600'}`}>{lowStock ? `Only ${product.stock} left in stock, order soon` : 'In stock'}</p>
+            <p className="flex items-center gap-2 text-sm text-slate-600"><Truck className="size-4 text-brand-600" /> FREE delivery by <span className="font-semibold text-slate-900">{formatDate(addDays(new Date(), 7), { weekday: 'long', month: 'long', day: 'numeric' })}</span></p>
+            <div className="flex flex-wrap items-center gap-3">
+              <QuantityStepper value={qty} onChange={setQty} max={Math.min(10, product.stock)} />
+              <button onClick={onAdd} className="btn-primary flex-1 py-3">Add to cart</button>
+              <button onClick={onBuy} className="btn-dark flex-1 py-3">Buy now</button>
+            </div>
+            <div className="grid grid-cols-2 gap-3 border-t border-slate-100 pt-4 text-xs text-slate-600">
+              <span className="flex items-center gap-2"><RotateCcw className="size-4 text-slate-400" /> Free 30-day returns</span>
+              <span className="flex items-center gap-2"><ShieldCheck className="size-4 text-slate-400" /> Secure transaction</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {related.length > 0 && (
+        <section className="mt-16">
+          <h2 className="mb-5 text-xl font-bold text-slate-900">You might also like</h2>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">{related.map((p) => <ProductCard key={p.id} product={p} />)}</div>
+        </section>
+      )}
+    </div>
+  )
+}
