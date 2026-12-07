@@ -26,6 +26,8 @@
   --color-canvas: #f6f7fb;
 }
 
+:root { color-scheme: light only; }
+
 @layer base {
   body { @apply bg-canvas text-slate-800 antialiased; }
   ::selection { @apply bg-accent-100; }

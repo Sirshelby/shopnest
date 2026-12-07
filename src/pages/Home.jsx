@@ -26,7 +26,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700">
+      <section className="relative overflow-hidden bg-brand-900 bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white">
         <div className="absolute -right-24 -top-24 size-96 rounded-full bg-accent-500/20 blur-3xl" />
         <div className="container-page relative grid items-center gap-10 py-14 lg:grid-cols-2 lg:py-20">
           <div className="text-white">

@@ -64,7 +64,7 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false)
   return (
     <header className="sticky top-0 z-40 shadow-md">
-      <div className="bg-brand-950">
+      <div className="bg-brand-950 text-white">
         <div className="container-page flex h-16 items-center gap-4">
           <button className="text-white md:hidden" onClick={() => setMobileOpen((o) => !o)} aria-label="Menu">{mobileOpen ? <X /> : <Menu />}</button>
           <Logo light />
@@ -83,7 +83,7 @@ export default function Header() {
         </div>
         <div className="container-page pb-3 md:hidden"><SearchBar /></div>
       </div>
-      <div className={`bg-brand-900 ${mobileOpen ? 'block' : 'hidden md:block'}`}>
+      <div className={`bg-brand-900 text-white ${mobileOpen ? 'block' : 'hidden md:block'}`}>
         <div className="container-page flex flex-col gap-1 py-2 text-sm md:flex-row md:items-center md:gap-6 md:overflow-x-auto md:py-0">
           <NavLink to="/shop" end onClick={() => setMobileOpen(false)} className="whitespace-nowrap py-2 font-semibold text-white hover:text-accent-400">All products</NavLink>
           {categories.map((c) => (

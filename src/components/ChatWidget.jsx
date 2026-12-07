@@ -115,7 +115,7 @@ export default function ChatWidget() {
 
       {open && (
         <div className="animate-fade-up fixed inset-0 z-50 flex flex-col overflow-hidden bg-white shadow-2xl sm:inset-auto sm:bottom-24 sm:right-5 sm:h-[600px] sm:max-h-[calc(100vh-8rem)] sm:w-[390px] sm:rounded-2xl sm:ring-1 sm:ring-slate-200" role="dialog" aria-label="Shopping assistant">
-          <div className="flex items-center gap-3 bg-gradient-to-r from-brand-900 to-brand-700 px-4 py-3 text-white">
+          <div className="flex items-center gap-3 bg-brand-900 bg-gradient-to-r from-brand-900 to-brand-700 px-4 py-3 text-white">
             <span className="grid size-10 place-items-center rounded-full bg-accent-500"><MessageCircle className="size-5" /></span>
             <div className="flex-1">
               <p className="font-semibold">Nova · AI shopping assistant</p>
