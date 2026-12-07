@@ -57,7 +57,7 @@ function search(text) {
   const t = text.toLowerCase()
   const maxKobo = parseBudget(t)
   const words = t.split(/[^a-z0-9]+/).filter((w) => w.length > 1)
-  const terms = new Set(words.filter((w) => w.length > 2))
+  const terms = new Set(words.filter((w) => w.length > 2).map((w) => (w.length > 3 ? w.replace(/s$/, '') : w)))
   for (const w of words) for (const [k, v] of Object.entries(synonyms)) if (w.startsWith(k)) v.forEach((x) => terms.add(x))
 
   const scored = products
@@ -65,7 +65,8 @@ function search(text) {
     .map((p) => {
       const hay = `${p.name} ${p.category} ${p.keywords.join(' ')}`.toLowerCase()
       let score = 0
-      for (const term of terms) if (hay.includes(term)) score += term.length > 4 ? 2 : 1
+      // match at word starts so "phone" doesn't match "headphones"
+      for (const term of terms) if (new RegExp(`\\b${term.replace(/[^a-z0-9 ]/g, '')}`).test(hay)) score += term.length > 4 ? 2 : 1
       return { p, score: score + p.rating.stars / 10 }
     })
     .filter((x) => x.score >= 1)
