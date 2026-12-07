@@ -1,640 +1,889 @@
-// ShopNest product catalog. Prices are in kobo (₦1 = 100 kobo) to avoid rounding issues.
+// ShopNest product catalog. Prices are in kobo (₦1 = 100 kobo) and are demo prices.
+// Photos load from Wikimedia Commons (see src/data/credits.js); if one fails, the app falls back
+// to the illustration in public/images/products/<slug>.svg (see the #shopnest=<slug> marker).
 export const products = [
   {
-    "id": "f75ed61a-111a-59a9-9f76-1ebd6df11719",
-    "slug": "volt-x12-pro-smartphone-256gb",
-    "name": "Volt X12 Pro Smartphone 256GB",
-    "image": "/images/products/volt-x12-pro-smartphone-256gb.svg",
+    "id": "943ba320-dce8-5541-8602-d15ea633d55b",
+    "slug": "samsung-galaxy-s24-ultra-256gb",
+    "name": "Samsung Galaxy S24 Ultra 256GB",
+    "brand": "Samsung",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Samsung_Galaxy_S24_Ultra_with_retail_box%2C_front.jpg?width=640#shopnest=samsung-galaxy-s24-ultra-256gb",
     "category": "Phones & Tablets",
     "rating": {
       "stars": 4.5,
-      "count": 1284
+      "count": 842
     },
-    "priceKobo": 48900000,
-    "compareAtPriceKobo": 54500000,
+    "priceKobo": 165000000,
+    "compareAtPriceKobo": 179500000,
     "keywords": [
       "phone",
       "smartphone",
+      "samsung",
       "android",
       "5g",
+      "camera",
+      "s pen"
+    ],
+    "description": "Samsung's top flagship with a built-in S Pen, 200MP camera and Galaxy AI features.",
+    "features": [
+      "6.8\" QHD+ 120Hz Dynamic AMOLED",
+      "200MP main camera, 100x Space Zoom",
+      "Snapdragon 8 Gen 3, 12GB RAM",
+      "Built-in S Pen",
+      "5,000mAh battery, 45W charging"
+    ],
+    "stock": 14,
+    "isNew": false,
+    "bestseller": false
+  },
+  {
+    "id": "5061994b-56ca-5c21-a9bc-4e0cbdf9c84b",
+    "slug": "apple-iphone-15-128gb",
+    "name": "Apple iPhone 15 128GB",
+    "brand": "Apple",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Apple_iPhone_15.jpg?width=640#shopnest=apple-iphone-15-128gb",
+    "category": "Phones & Tablets",
+    "rating": {
+      "stars": 4.5,
+      "count": 1210
+    },
+    "priceKobo": 135000000,
+    "compareAtPriceKobo": null,
+    "keywords": [
+      "phone",
+      "smartphone",
+      "apple",
+      "iphone",
+      "ios",
       "camera"
     ],
-    "description": "A flagship-feel phone with a 6.7\" AMOLED display, a 108MP triple camera and a 5,000mAh battery that easily lasts a full Lagos day.",
+    "description": "iPhone 15 with Dynamic Island, a 48MP main camera and USB-C.",
     "features": [
-      "6.7\" 120Hz AMOLED display",
-      "108MP main camera + ultra-wide",
-      "256GB storage, 12GB RAM",
-      "5,000mAh battery with 67W fast charging",
-      "Dual SIM, 5G ready"
-    ],
-    "stock": 14,
-    "isNew": false,
-    "bestseller": false
-  },
-  {
-    "id": "dcce4611-ff0b-5116-b8c4-4247cd74c5e8",
-    "slug": "volt-nova-8-smartphone-128gb",
-    "name": "Volt Nova 8 Smartphone 128GB",
-    "image": "/images/products/volt-nova-8-smartphone-128gb.svg",
-    "category": "Phones & Tablets",
-    "rating": {
-      "stars": 4.5,
-      "count": 3120
-    },
-    "priceKobo": 21900000,
-    "compareAtPriceKobo": null,
-    "keywords": [
-      "phone",
-      "smartphone",
-      "android",
-      "budget"
-    ],
-    "description": "Great value everyday phone with a big bright screen, all-day battery and a sharp 50MP camera.",
-    "features": [
-      "6.6\" HD+ 90Hz display",
-      "50MP AI dual camera",
-      "128GB storage, 8GB RAM",
-      "6,000mAh battery",
-      "Dual SIM"
-    ],
-    "stock": 4,
-    "isNew": false,
-    "bestseller": true
-  },
-  {
-    "id": "5b638f84-f42e-54ed-a637-62c999909611",
-    "slug": "volt-mini-5-smartphone-64gb",
-    "name": "Volt Mini 5 Smartphone 64GB",
-    "image": "/images/products/volt-mini-5-smartphone-64gb.svg",
-    "category": "Phones & Tablets",
-    "rating": {
-      "stars": 4.0,
-      "count": 2210
-    },
-    "priceKobo": 11950000,
-    "compareAtPriceKobo": 13900000,
-    "keywords": [
-      "phone",
-      "smartphone",
-      "android",
-      "budget",
-      "student"
-    ],
-    "description": "A compact, affordable phone that covers the essentials: WhatsApp, calls, social and long battery life.",
-    "features": [
-      "6.5\" display",
-      "13MP dual camera",
-      "64GB storage, 4GB RAM",
-      "5,000mAh battery",
-      "Face unlock + fingerprint"
-    ],
-    "stock": 25,
-    "isNew": false,
-    "bestseller": true
-  },
-  {
-    "id": "a6a94ec9-439f-548b-8cb0-42df5aadc09f",
-    "slug": "volt-fold-z-foldable-phone-512gb",
-    "name": "Volt Fold Z Foldable Phone 512GB",
-    "image": "/images/products/volt-fold-z-foldable-phone-512gb.svg",
-    "category": "Phones & Tablets",
-    "rating": {
-      "stars": 4.5,
-      "count": 214
-    },
-    "priceKobo": 145000000,
-    "compareAtPriceKobo": null,
-    "keywords": [
-      "phone",
-      "smartphone",
-      "foldable",
-      "premium"
-    ],
-    "description": "Premium foldable that opens into a 7.6\" tablet-size screen for work, movies and multitasking.",
-    "features": [
-      "7.6\" foldable main display",
-      "6.2\" cover screen",
-      "512GB storage, 12GB RAM",
-      "Triple 50MP camera system",
-      "IPX8 water resistance"
-    ],
-    "stock": 9,
-    "isNew": true,
-    "bestseller": false
-  },
-  {
-    "id": "f61b6dd1-bdb6-5940-9a22-2eca4fb27854",
-    "slug": "padpro-11-tablet-128gb",
-    "name": "PadPro 11 Tablet 128GB",
-    "image": "/images/products/padpro-11-tablet-128gb.svg",
-    "category": "Phones & Tablets",
-    "rating": {
-      "stars": 4.5,
-      "count": 642
-    },
-    "priceKobo": 36500000,
-    "compareAtPriceKobo": 39900000,
-    "keywords": [
-      "tablet",
-      "ipad",
-      "study",
-      "netflix"
-    ],
-    "description": "An 11\" tablet that's perfect for school, streaming and drawing, with stereo speakers and stylus support.",
-    "features": [
-      "11\" 2K display",
-      "Quad stereo speakers",
-      "128GB storage, 6GB RAM",
-      "8,000mAh battery",
-      "Stylus support"
-    ],
-    "stock": 40,
-    "isNew": false,
-    "bestseller": false
-  },
-  {
-    "id": "fb392189-30cf-5e67-b5da-b4dae57ce1d8",
-    "slug": "kidstab-8-tablet-with-case",
-    "name": "KidsTab 8 Tablet with Case",
-    "image": "/images/products/kidstab-8-tablet-with-case.svg",
-    "category": "Phones & Tablets",
-    "rating": {
-      "stars": 4.0,
-      "count": 388
-    },
-    "priceKobo": 9800000,
-    "compareAtPriceKobo": null,
-    "keywords": [
-      "tablet",
-      "kids",
-      "children",
-      "learning"
-    ],
-    "description": "A durable 8\" tablet for kids with parental controls and a shock-proof case included.",
-    "features": [
-      "8\" HD display",
-      "Parental controls",
-      "32GB storage, expandable",
-      "Shock-proof stand case",
-      "5,000mAh battery"
-    ],
-    "stock": 3,
-    "isNew": false,
-    "bestseller": false
-  },
-  {
-    "id": "fa814f02-f7b3-5f25-8115-22f10008110c",
-    "slug": "airbook-14-laptop-core-i5-16gb",
-    "name": "AirBook 14 Laptop, Core i5, 16GB",
-    "image": "/images/products/airbook-14-laptop-core-i5-16gb.svg",
-    "category": "Laptops & Computers",
-    "rating": {
-      "stars": 4.5,
-      "count": 512
-    },
-    "priceKobo": 84500000,
-    "compareAtPriceKobo": 92500000,
-    "keywords": [
-      "laptop",
-      "computer",
-      "work",
-      "student",
-      "windows"
-    ],
-    "description": "A slim, light laptop with a full-day battery, fast SSD and a sharp 14\" screen: ideal for work and university.",
-    "features": [
-      "Intel Core i5, 12th gen",
-      "16GB RAM, 512GB SSD",
-      "14\" Full HD IPS display",
-      "Up to 10 hours battery",
-      "Backlit keyboard, Windows 11"
-    ],
-    "stock": 14,
-    "isNew": false,
-    "bestseller": false
-  },
-  {
-    "id": "252b2abb-7c20-5a44-9926-9151f788dbe2",
-    "slug": "probook-16-laptop-core-i7-32gb",
-    "name": "ProBook 16 Laptop, Core i7, 32GB",
-    "image": "/images/products/probook-16-laptop-core-i7-32gb.svg",
-    "category": "Laptops & Computers",
-    "rating": {
-      "stars": 5.0,
-      "count": 188
-    },
-    "priceKobo": 169000000,
-    "compareAtPriceKobo": null,
-    "keywords": [
-      "laptop",
-      "computer",
-      "work",
-      "programming",
-      "premium"
-    ],
-    "description": "Power for developers and creators: a 16\" 2.5K display, 32GB RAM and a 1TB SSD.",
-    "features": [
-      "Intel Core i7, 13th gen",
-      "32GB RAM, 1TB SSD",
-      "16\" 2.5K 120Hz display",
-      "Thunderbolt 4, HDMI, SD reader",
-      "Aluminium body"
+      "6.1\" Super Retina XDR display",
+      "48MP main camera",
+      "A16 Bionic chip",
+      "USB-C charging",
+      "Dynamic Island"
     ],
     "stock": 4,
     "isNew": false,
     "bestseller": false
   },
   {
-    "id": "bb7afafd-7872-55fd-9c4e-2bd27e10046b",
-    "slug": "raptor-g15-gaming-laptop-rtx-4060",
-    "name": "Raptor G15 Gaming Laptop, RTX 4060",
-    "image": "/images/products/raptor-g15-gaming-laptop-rtx-4060.svg",
-    "category": "Laptops & Computers",
-    "rating": {
-      "stars": 4.5,
-      "count": 276
-    },
-    "priceKobo": 195000000,
-    "compareAtPriceKobo": 215000000,
-    "keywords": [
-      "laptop",
-      "gaming",
-      "rtx",
-      "computer"
-    ],
-    "description": "A gaming laptop that runs the latest titles at high settings, with a 165Hz screen and RGB keyboard.",
-    "features": [
-      "NVIDIA RTX 4060 8GB",
-      "AMD Ryzen 7, 16GB RAM",
-      "1TB NVMe SSD",
-      "15.6\" 165Hz display",
-      "RGB backlit keyboard"
-    ],
-    "stock": 25,
-    "isNew": false,
-    "bestseller": false
-  },
-  {
-    "id": "d4f4e940-dc53-53c0-82f8-27629a38db46",
-    "slug": "ultrawide-34-curved-monitor",
-    "name": "UltraWide 34\" Curved Monitor",
-    "image": "/images/products/ultrawide-34-curved-monitor.svg",
-    "category": "Laptops & Computers",
-    "rating": {
-      "stars": 4.5,
-      "count": 154
-    },
-    "priceKobo": 54500000,
-    "compareAtPriceKobo": null,
-    "keywords": [
-      "monitor",
-      "screen",
-      "display",
-      "work",
-      "gaming"
-    ],
-    "description": "A 34\" curved ultrawide screen that gives you room for two windows side by side, or immersive gaming.",
-    "features": [
-      "34\" WQHD 3440×1440",
-      "144Hz, 1ms response",
-      "HDR10",
-      "USB-C with 65W charging",
-      "Height-adjustable stand"
-    ],
-    "stock": 9,
-    "isNew": false,
-    "bestseller": false
-  },
-  {
-    "id": "85bf2f11-bc9e-568d-b906-0b62da0928d7",
-    "slug": "silent-wireless-keyboard",
-    "name": "Silent Wireless Keyboard",
-    "image": "/images/products/silent-wireless-keyboard.svg",
-    "category": "Laptops & Computers",
-    "rating": {
-      "stars": 4.5,
-      "count": 932
-    },
-    "priceKobo": 3250000,
-    "compareAtPriceKobo": 3800000,
-    "keywords": [
-      "keyboard",
-      "wireless",
-      "office",
-      "computer"
-    ],
-    "description": "A quiet, full-size wireless keyboard with long battery life and a comfy low profile.",
-    "features": [
-      "Whisper-quiet keys",
-      "2.4GHz + Bluetooth",
-      "Up to 24 months battery",
-      "Works with Windows & Mac",
-      "Spill resistant"
-    ],
-    "stock": 40,
-    "isNew": true,
-    "bestseller": false
-  },
-  {
-    "id": "ef2ea844-9713-50c8-a379-772a4e42462a",
-    "slug": "ergo-wireless-mouse",
-    "name": "Ergo Wireless Mouse",
-    "image": "/images/products/ergo-wireless-mouse.svg",
-    "category": "Laptops & Computers",
-    "rating": {
-      "stars": 4.5,
-      "count": 1544
-    },
-    "priceKobo": 1850000,
-    "compareAtPriceKobo": null,
-    "keywords": [
-      "mouse",
-      "wireless",
-      "office",
-      "computer"
-    ],
-    "description": "A comfortable, rechargeable wireless mouse with silent clicks.",
-    "features": [
-      "Ergonomic shape",
-      "Rechargeable USB-C",
-      "Silent clicks",
-      "Up to 4,000 DPI",
-      "Bluetooth + USB receiver"
-    ],
-    "stock": 3,
-    "isNew": false,
-    "bestseller": true
-  },
-  {
-    "id": "8e4c6806-64f1-55d1-8f43-c06f94838908",
-    "slug": "portable-ssd-2tb-usb-c",
-    "name": "Portable SSD 2TB USB-C",
-    "image": "/images/products/portable-ssd-2tb-usb-c.svg",
-    "category": "Laptops & Computers",
-    "rating": {
-      "stars": 5.0,
-      "count": 418
-    },
-    "priceKobo": 16500000,
-    "compareAtPriceKobo": 18900000,
-    "keywords": [
-      "ssd",
-      "storage",
-      "hard drive",
-      "backup",
-      "usb"
-    ],
-    "description": "Pocket-size 2TB SSD with read speeds up to 1,050MB/s: back up phones and laptops in minutes.",
-    "features": [
-      "2TB capacity",
-      "Up to 1,050MB/s",
-      "USB-C (cable included)",
-      "Drop resistant",
-      "Works with phones, PC and Mac"
-    ],
-    "stock": 14,
-    "isNew": false,
-    "bestseller": false
-  },
-  {
-    "id": "db05fea1-63c8-5d17-abc8-1b1edf034535",
-    "slug": "128gb-usb-flash-drive-3-2",
-    "name": "128GB USB Flash Drive 3.2",
-    "image": "/images/products/128gb-usb-flash-drive-3-2.svg",
-    "category": "Laptops & Computers",
-    "rating": {
-      "stars": 4.5,
-      "count": 2876
-    },
-    "priceKobo": 980000,
-    "compareAtPriceKobo": null,
-    "keywords": [
-      "flash drive",
-      "usb",
-      "storage",
-      "student"
-    ],
-    "description": "Fast, tough metal flash drive for assignments, music and files on the go.",
-    "features": [
-      "128GB storage",
-      "USB 3.2, up to 150MB/s",
-      "Metal body with key ring",
-      "Plug and play"
-    ],
-    "stock": 4,
-    "isNew": false,
-    "bestseller": true
-  },
-  {
-    "id": "60ad92e7-a961-56fd-b357-d079100f1feb",
-    "slug": "soundcore-max-anc-headphones",
-    "name": "SoundCore Max ANC Headphones",
-    "image": "/images/products/soundcore-max-anc-headphones.svg",
-    "category": "Audio",
-    "rating": {
-      "stars": 4.5,
-      "count": 1088
-    },
-    "priceKobo": 12900000,
-    "compareAtPriceKobo": 14900000,
-    "keywords": [
-      "headphones",
-      "noise cancelling",
-      "bluetooth",
-      "music",
-      "anc"
-    ],
-    "description": "Over-ear headphones with active noise cancelling that shuts out generator noise and traffic.",
-    "features": [
-      "Hybrid active noise cancelling",
-      "Up to 50 hours playback",
-      "Hi-Res audio",
-      "Multipoint Bluetooth",
-      "Foldable, travel case included"
-    ],
-    "stock": 25,
-    "isNew": false,
-    "bestseller": false
-  },
-  {
-    "id": "4b20082f-ee43-59cd-a4df-4ccfa87a9177",
-    "slug": "freepods-3-wireless-earbuds",
-    "name": "FreePods 3 Wireless Earbuds",
-    "image": "/images/products/freepods-3-wireless-earbuds.svg",
-    "category": "Audio",
-    "rating": {
-      "stars": 4.5,
-      "count": 4310
-    },
-    "priceKobo": 4500000,
-    "compareAtPriceKobo": 5200000,
-    "keywords": [
-      "earbuds",
-      "earphones",
-      "wireless",
-      "bluetooth",
-      "music"
-    ],
-    "description": "True wireless earbuds with punchy bass, clear calls and a pocket-size charging case.",
-    "features": [
-      "Up to 30 hours with case",
-      "ENC call noise reduction",
-      "Low-latency game mode",
-      "IPX5 sweat resistant",
-      "USB-C fast charging"
-    ],
-    "stock": 9,
-    "isNew": false,
-    "bestseller": true
-  },
-  {
-    "id": "8e55e3ae-0126-5eca-892e-56d9e696bcc6",
-    "slug": "freepods-pro-anc-earbuds",
-    "name": "FreePods Pro ANC Earbuds",
-    "image": "/images/products/freepods-pro-anc-earbuds.svg",
-    "category": "Audio",
-    "rating": {
-      "stars": 4.5,
-      "count": 1265
-    },
-    "priceKobo": 8900000,
-    "compareAtPriceKobo": null,
-    "keywords": [
-      "earbuds",
-      "earphones",
-      "noise cancelling",
-      "anc",
-      "bluetooth"
-    ],
-    "description": "Premium earbuds with active noise cancelling and transparency mode for busy commutes.",
-    "features": [
-      "Active noise cancelling",
-      "Transparency mode",
-      "Wireless charging case",
-      "Spatial audio",
-      "IPX4"
-    ],
-    "stock": 40,
-    "isNew": false,
-    "bestseller": false
-  },
-  {
-    "id": "fd11989b-5906-59ed-9673-12a1d5e7dbde",
-    "slug": "boombox-go-bluetooth-speaker",
-    "name": "BoomBox Go Bluetooth Speaker",
-    "image": "/images/products/boombox-go-bluetooth-speaker.svg",
-    "category": "Audio",
+    "id": "75b37b89-fdbc-5c6b-becb-377b7499df85",
+    "slug": "samsung-galaxy-a55-5g-256gb",
+    "name": "Samsung Galaxy A55 5G 256GB",
+    "brand": "Samsung",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Samsung_Galaxy_A55_5G_2024.jpg?width=640#shopnest=samsung-galaxy-a55-5g-256gb",
+    "category": "Phones & Tablets",
     "rating": {
       "stars": 4.5,
       "count": 2034
     },
-    "priceKobo": 5900000,
-    "compareAtPriceKobo": 6800000,
+    "priceKobo": 58500000,
+    "compareAtPriceKobo": 64000000,
     "keywords": [
-      "speaker",
-      "bluetooth",
-      "party",
-      "portable",
-      "waterproof"
+      "phone",
+      "smartphone",
+      "samsung",
+      "android",
+      "5g",
+      "mid-range"
     ],
-    "description": "A waterproof party speaker with deep bass and 20-hour battery, built for outdoor hangouts.",
+    "description": "Premium-feel mid-ranger with a metal frame, 50MP OIS camera and 4 years of Android updates.",
     "features": [
-      "30W stereo sound with bass boost",
-      "IPX7 waterproof",
-      "20 hours battery",
-      "Pair two speakers",
-      "Power bank function"
+      "6.6\" Super AMOLED 120Hz",
+      "50MP OIS triple camera",
+      "8GB RAM, 256GB storage",
+      "IP67 water resistant",
+      "5,000mAh battery"
     ],
-    "stock": 3,
-    "isNew": true,
+    "stock": 25,
+    "isNew": false,
     "bestseller": true
   },
   {
-    "id": "bad74a72-50c3-5dbe-bf57-f226049993e7",
-    "slug": "cinemabar-5-1-soundbar-with-subwoofer",
-    "name": "CinemaBar 5.1 Soundbar with Subwoofer",
-    "image": "/images/products/cinemabar-5-1-soundbar-with-subwoofer.svg",
-    "category": "Audio",
+    "id": "a767a55d-5f14-55db-bb03-d850fce54f3d",
+    "slug": "google-pixel-8-128gb",
+    "name": "Google Pixel 8 128GB",
+    "brand": "Google",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Google_Pixel_8_Rose_front.jpg?width=640#shopnest=google-pixel-8-128gb",
+    "category": "Phones & Tablets",
     "rating": {
       "stars": 4.5,
-      "count": 366
+      "count": 356
     },
-    "priceKobo": 28500000,
+    "priceKobo": 89000000,
     "compareAtPriceKobo": null,
     "keywords": [
-      "soundbar",
-      "home theatre",
-      "tv",
-      "subwoofer",
-      "audio"
+      "phone",
+      "smartphone",
+      "google",
+      "pixel",
+      "android",
+      "camera"
     ],
-    "description": "Turn your TV into a cinema with 5.1 surround sound and a wireless subwoofer.",
+    "description": "Google's compact flagship with the best-in-class Pixel camera and 7 years of updates.",
     "features": [
-      "5.1 channel, 400W",
-      "Wireless subwoofer",
-      "Dolby Audio",
-      "HDMI ARC, optical, Bluetooth",
-      "Wall mount kit included"
+      "6.2\" Actua 120Hz display",
+      "50MP camera with Magic Eraser",
+      "Google Tensor G3",
+      "7 years of OS updates",
+      "IP68"
     ],
-    "stock": 14,
+    "stock": 9,
+    "isNew": true,
+    "bestseller": false
+  },
+  {
+    "id": "70046cc3-1bd6-5849-a3e3-86138cc1ceeb",
+    "slug": "tecno-camon-40-pro-5g-256gb",
+    "name": "Tecno Camon 40 Pro 5G 256GB",
+    "brand": "Tecno",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tecno_Camon_40_Pro_5G.jpg?width=640#shopnest=tecno-camon-40-pro-5g-256gb",
+    "category": "Phones & Tablets",
+    "rating": {
+      "stars": 4.5,
+      "count": 1688
+    },
+    "priceKobo": 46500000,
+    "compareAtPriceKobo": 49900000,
+    "keywords": [
+      "phone",
+      "smartphone",
+      "tecno",
+      "camon",
+      "android",
+      "camera",
+      "5g"
+    ],
+    "description": "Tecno's camera-focused Camon with a 50MP OIS main camera and slim curved design.",
+    "features": [
+      "6.78\" 144Hz AMOLED",
+      "50MP OIS main camera",
+      "256GB storage, 8GB RAM",
+      "5,100mAh, 45W fast charge",
+      "IP68/IP69"
+    ],
+    "stock": 40,
+    "isNew": false,
+    "bestseller": true
+  },
+  {
+    "id": "2470f69f-82e8-569d-acd9-46eaa9c91b4c",
+    "slug": "tecno-pova-7-ultra-5g-256gb",
+    "name": "Tecno Pova 7 Ultra 5G 256GB",
+    "brand": "Tecno",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tecno_Pova_7_Ultra_5G.jpg?width=640#shopnest=tecno-pova-7-ultra-5g-256gb",
+    "category": "Phones & Tablets",
+    "rating": {
+      "stars": 4.5,
+      "count": 742
+    },
+    "priceKobo": 52500000,
+    "compareAtPriceKobo": null,
+    "keywords": [
+      "phone",
+      "smartphone",
+      "tecno",
+      "pova",
+      "gaming",
+      "android",
+      "5g"
+    ],
+    "description": "Gaming-ready Pova with a big battery and fast charging for long sessions.",
+    "features": [
+      "6.67\" 144Hz AMOLED",
+      "MediaTek Dimensity 8350",
+      "12GB RAM, 256GB storage",
+      "6,000mAh, 70W charging",
+      "Delta light interface"
+    ],
+    "stock": 3,
     "isNew": false,
     "bestseller": false
   },
   {
-    "id": "0bc3f964-7bce-5789-be4f-b20295b844d7",
-    "slug": "pulse-watch-5-smartwatch",
-    "name": "Pulse Watch 5 Smartwatch",
-    "image": "/images/products/pulse-watch-5-smartwatch.svg",
-    "category": "Wearables",
+    "id": "0def5842-cdc6-5fb3-9713-1172eb30bed7",
+    "slug": "tecno-spark-20-128gb",
+    "name": "Tecno Spark 20 128GB",
+    "brand": "Tecno",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tecno_Spark_20.png?width=640#shopnest=tecno-spark-20-128gb",
+    "category": "Phones & Tablets",
+    "rating": {
+      "stars": 4.0,
+      "count": 3920
+    },
+    "priceKobo": 18900000,
+    "compareAtPriceKobo": 20900000,
+    "keywords": [
+      "phone",
+      "smartphone",
+      "tecno",
+      "spark",
+      "budget",
+      "android",
+      "student"
+    ],
+    "description": "Affordable everyday phone with a 50MP camera and stereo speakers.",
+    "features": [
+      "6.6\" 90Hz display",
+      "50MP main camera",
+      "8GB RAM (with extended), 128GB storage",
+      "5,000mAh battery, 18W",
+      "Dual stereo speakers"
+    ],
+    "stock": 14,
+    "isNew": false,
+    "bestseller": true
+  },
+  {
+    "id": "4036bc6b-2607-5460-b769-2b7d09690c4a",
+    "slug": "infinix-note-50-pro-256gb",
+    "name": "Infinix Note 50 Pro 256GB",
+    "brand": "Infinix",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Infinix_Note_50_Pro_4G.jpg?width=640#shopnest=infinix-note-50-pro-256gb",
+    "category": "Phones & Tablets",
     "rating": {
       "stars": 4.5,
-      "count": 987
+      "count": 1420
     },
-    "priceKobo": 11500000,
-    "compareAtPriceKobo": 13500000,
+    "priceKobo": 39800000,
+    "compareAtPriceKobo": null,
     "keywords": [
-      "smartwatch",
-      "watch",
-      "fitness",
-      "health",
-      "wearable"
+      "phone",
+      "smartphone",
+      "infinix",
+      "note",
+      "android"
     ],
-    "description": "A smartwatch with AMOLED display, Bluetooth calls, heart-rate and sleep tracking, and 100+ sport modes.",
+    "description": "Stylish Infinix Note with AMOLED display, 90W fast charging and wireless charging.",
     "features": [
-      "1.43\" AMOLED always-on display",
-      "Bluetooth calling",
-      "Heart rate, SpO2, sleep tracking",
-      "100+ sport modes",
-      "Up to 10 days battery"
+      "6.78\" AMOLED 144Hz",
+      "50MP OIS camera",
+      "12GB RAM, 256GB storage",
+      "5,200mAh, 90W fast charging",
+      "NFC"
     ],
     "stock": 4,
     "isNew": false,
     "bestseller": false
   },
   {
-    "id": "edb419ab-6de5-5e89-acf0-59ba62c1b247",
-    "slug": "pulse-band-3-fitness-tracker",
-    "name": "Pulse Band 3 Fitness Tracker",
-    "image": "/images/products/pulse-band-3-fitness-tracker.svg",
-    "category": "Wearables",
+    "id": "ee91295e-5875-52cf-83fb-e1434c8d3180",
+    "slug": "infinix-hot-50-128gb",
+    "name": "Infinix Hot 50 128GB",
+    "brand": "Infinix",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Infinix_HOT_50_4G.jpg?width=640#shopnest=infinix-hot-50-128gb",
+    "category": "Phones & Tablets",
     "rating": {
       "stars": 4.0,
-      "count": 2450
+      "count": 2650
     },
-    "priceKobo": 2950000,
+    "priceKobo": 21500000,
+    "compareAtPriceKobo": 23500000,
+    "keywords": [
+      "phone",
+      "smartphone",
+      "infinix",
+      "hot",
+      "budget",
+      "android",
+      "student"
+    ],
+    "description": "Slim, affordable Infinix with a smooth 120Hz screen and long battery life.",
+    "features": [
+      "6.78\" 120Hz display",
+      "50MP camera",
+      "8GB RAM, 128GB storage",
+      "5,000mAh battery",
+      "Ultra-slim design"
+    ],
+    "stock": 25,
+    "isNew": false,
+    "bestseller": true
+  },
+  {
+    "id": "2e10a1ea-270a-5a14-99dc-984b7807aceb",
+    "slug": "samsung-galaxy-tab-s9-128gb",
+    "name": "Samsung Galaxy Tab S9 128GB",
+    "brand": "Samsung",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Samsung_Galaxy_Tab_S9.png?width=640#shopnest=samsung-galaxy-tab-s9-128gb",
+    "category": "Phones & Tablets",
+    "rating": {
+      "stars": 4.5,
+      "count": 288
+    },
+    "priceKobo": 115000000,
+    "compareAtPriceKobo": 125000000,
+    "keywords": [
+      "tablet",
+      "samsung",
+      "galaxy tab",
+      "android",
+      "study",
+      "s pen"
+    ],
+    "description": "Premium Android tablet with a stunning AMOLED screen and S Pen in the box.",
+    "features": [
+      "11\" Dynamic AMOLED 2X",
+      "Snapdragon 8 Gen 2",
+      "S Pen included",
+      "IP68 water resistant",
+      "Quad AKG speakers"
+    ],
+    "stock": 9,
+    "isNew": false,
+    "bestseller": false
+  },
+  {
+    "id": "dd8b01d2-07d4-5e50-9166-fee4bca1f9f6",
+    "slug": "apple-macbook-air-13-m2-8gb-256gb",
+    "name": "Apple MacBook Air 13\" M2, 8GB/256GB",
+    "brand": "Apple",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/M2_Macbook_Air_Midnight_model_-_1.jpg?width=640#shopnest=apple-macbook-air-13-m2-8gb-256gb",
+    "category": "Laptops & Computers",
+    "rating": {
+      "stars": 5.0,
+      "count": 512
+    },
+    "priceKobo": 155000000,
+    "compareAtPriceKobo": 169000000,
+    "keywords": [
+      "laptop",
+      "apple",
+      "macbook",
+      "mac",
+      "student",
+      "work"
+    ],
+    "description": "Super-thin, silent MacBook Air with all-day battery and the fast M2 chip.",
+    "features": [
+      "Apple M2 chip",
+      "13.6\" Liquid Retina display",
+      "8GB RAM, 256GB SSD",
+      "Up to 18 hours battery",
+      "MagSafe charging"
+    ],
+    "stock": 40,
+    "isNew": true,
+    "bestseller": false
+  },
+  {
+    "id": "418ce150-e8f1-5f55-8bdd-8cca60b38995",
+    "slug": "dell-xps-13-9350-core-ultra-7-16gb",
+    "name": "Dell XPS 13 9350, Core Ultra 7, 16GB",
+    "brand": "Dell",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dell_XPS_13_9350.jpg?width=640#shopnest=dell-xps-13-9350-core-ultra-7-16gb",
+    "category": "Laptops & Computers",
+    "rating": {
+      "stars": 4.5,
+      "count": 176
+    },
+    "priceKobo": 215000000,
     "compareAtPriceKobo": null,
+    "keywords": [
+      "laptop",
+      "dell",
+      "xps",
+      "windows",
+      "work",
+      "premium"
+    ],
+    "description": "Dell's premium ultraportable with an edge-to-edge display and AI-ready processor.",
+    "features": [
+      "Intel Core Ultra 7",
+      "16GB RAM, 512GB SSD",
+      "13.4\" FHD+ InfinityEdge display",
+      "Windows 11",
+      "Aluminium build"
+    ],
+    "stock": 3,
+    "isNew": false,
+    "bestseller": false
+  },
+  {
+    "id": "437c9acf-ed0d-562a-8a9f-daa0cb8eba4b",
+    "slug": "lenovo-thinkpad-x1-carbon-core-i7-16gb",
+    "name": "Lenovo ThinkPad X1 Carbon, Core i7, 16GB",
+    "brand": "Lenovo",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/ThinkPad_X1_Carbon_gen7_%281%29.jpg?width=640#shopnest=lenovo-thinkpad-x1-carbon-core-i7-16gb",
+    "category": "Laptops & Computers",
+    "rating": {
+      "stars": 4.5,
+      "count": 233
+    },
+    "priceKobo": 145000000,
+    "compareAtPriceKobo": 159000000,
+    "keywords": [
+      "laptop",
+      "lenovo",
+      "thinkpad",
+      "business",
+      "work",
+      "windows"
+    ],
+    "description": "Legendary business laptop: light carbon-fibre body and the best keyboard around.",
+    "features": [
+      "Intel Core i7",
+      "16GB RAM, 512GB SSD",
+      "14\" display",
+      "Fingerprint reader",
+      "MIL-SPEC tested"
+    ],
+    "stock": 14,
+    "isNew": false,
+    "bestseller": false
+  },
+  {
+    "id": "a01b5d97-1130-5149-9a4e-3cbc4510d16b",
+    "slug": "hp-pavilion-15-core-i5-8gb",
+    "name": "HP Pavilion 15, Core i5, 8GB",
+    "brand": "HP",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/HP_Pavilion_15_cs3095nr.jpg?width=640#shopnest=hp-pavilion-15-core-i5-8gb",
+    "category": "Laptops & Computers",
+    "rating": {
+      "stars": 4.0,
+      "count": 1185
+    },
+    "priceKobo": 68500000,
+    "compareAtPriceKobo": 73500000,
+    "keywords": [
+      "laptop",
+      "hp",
+      "pavilion",
+      "student",
+      "windows",
+      "budget"
+    ],
+    "description": "A dependable everyday laptop for school, office work and streaming.",
+    "features": [
+      "Intel Core i5",
+      "8GB RAM, 512GB SSD",
+      "15.6\" Full HD display",
+      "Windows 11",
+      "B&O audio"
+    ],
+    "stock": 4,
+    "isNew": false,
+    "bestseller": false
+  },
+  {
+    "id": "8e01b1b6-0090-581d-804e-c2e1839157a3",
+    "slug": "logitech-mx-master-3s-wireless-mouse",
+    "name": "Logitech MX Master 3S Wireless Mouse",
+    "brand": "Logitech",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Logitech_MX_Master_3S_HS01.jpg?width=640#shopnest=logitech-mx-master-3s-wireless-mouse",
+    "category": "Laptops & Computers",
+    "rating": {
+      "stars": 5.0,
+      "count": 942
+    },
+    "priceKobo": 11500000,
+    "compareAtPriceKobo": null,
+    "keywords": [
+      "mouse",
+      "logitech",
+      "wireless",
+      "office",
+      "computer"
+    ],
+    "description": "The ultimate productivity mouse with quiet clicks and MagSpeed scrolling.",
+    "features": [
+      "8K DPI any-surface sensor",
+      "Quiet clicks",
+      "MagSpeed electromagnetic scroll",
+      "USB-C rechargeable",
+      "Multi-device Bluetooth"
+    ],
+    "stock": 25,
+    "isNew": false,
+    "bestseller": false
+  },
+  {
+    "id": "15761f1b-ee69-5a56-962d-32867f9b672f",
+    "slug": "logitech-mx-keys-wireless-keyboard",
+    "name": "Logitech MX Keys Wireless Keyboard",
+    "brand": "Logitech",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Logitech_MX_Keys_YR0073_Wireless_Keyboard.jpg?width=640#shopnest=logitech-mx-keys-wireless-keyboard",
+    "category": "Laptops & Computers",
+    "rating": {
+      "stars": 4.5,
+      "count": 618
+    },
+    "priceKobo": 13500000,
+    "compareAtPriceKobo": 14900000,
+    "keywords": [
+      "keyboard",
+      "logitech",
+      "wireless",
+      "office",
+      "computer"
+    ],
+    "description": "Smart backlit keyboard with comfy spherical keys that work across 3 devices.",
+    "features": [
+      "Smart backlighting",
+      "Spherically-dished keys",
+      "Up to 3 devices",
+      "USB-C rechargeable",
+      "Windows & Mac layouts"
+    ],
+    "stock": 9,
+    "isNew": false,
+    "bestseller": false
+  },
+  {
+    "id": "1b3328b3-5888-5f3d-8ff9-30d03f532b06",
+    "slug": "samsung-t7-shield-portable-ssd-2tb",
+    "name": "Samsung T7 Shield Portable SSD 2TB",
+    "brand": "Samsung",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_FRONT_SIDE.jpg?width=640#shopnest=samsung-t7-shield-portable-ssd-2tb",
+    "category": "Laptops & Computers",
+    "rating": {
+      "stars": 5.0,
+      "count": 498
+    },
+    "priceKobo": 24500000,
+    "compareAtPriceKobo": 27500000,
+    "keywords": [
+      "ssd",
+      "samsung",
+      "storage",
+      "backup",
+      "usb",
+      "hard drive"
+    ],
+    "description": "Rugged, rubber-armoured portable SSD with speeds up to 1,050MB/s.",
+    "features": [
+      "2TB capacity",
+      "Up to 1,050MB/s",
+      "IP65 dust & water resistant",
+      "Drop resistant up to 3m",
+      "USB-C"
+    ],
+    "stock": 40,
+    "isNew": false,
+    "bestseller": false
+  },
+  {
+    "id": "4a0d9e86-ca58-5f1c-8d2e-6fb1a75c54bc",
+    "slug": "sandisk-ultra-flair-128gb-usb-3-0",
+    "name": "SanDisk Ultra Flair 128GB USB 3.0",
+    "brand": "SanDisk",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/SanDisk_Ultra_Flair_flash_drive.jpg?width=640#shopnest=sandisk-ultra-flair-128gb-usb-3-0",
+    "category": "Laptops & Computers",
+    "rating": {
+      "stars": 4.5,
+      "count": 3120
+    },
+    "priceKobo": 1250000,
+    "compareAtPriceKobo": null,
+    "keywords": [
+      "flash drive",
+      "sandisk",
+      "usb",
+      "storage",
+      "student"
+    ],
+    "description": "Sleek metal flash drive for assignments, music and files.",
+    "features": [
+      "128GB storage",
+      "USB 3.0, up to 150MB/s",
+      "Durable metal casing",
+      "Password protection software"
+    ],
+    "stock": 3,
+    "isNew": true,
+    "bestseller": true
+  },
+  {
+    "id": "797fdb99-4fc9-5153-bc77-985f2f07df68",
+    "slug": "sony-wh-1000xm3-noise-cancelling-headphones",
+    "name": "Sony WH-1000XM3 Noise Cancelling Headphones",
+    "brand": "Sony",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.5.jpg?width=640#shopnest=sony-wh-1000xm3-noise-cancelling-headphones",
+    "category": "Audio",
+    "rating": {
+      "stars": 4.5,
+      "count": 1388
+    },
+    "priceKobo": 28500000,
+    "compareAtPriceKobo": 32500000,
+    "keywords": [
+      "headphones",
+      "sony",
+      "noise cancelling",
+      "anc",
+      "bluetooth",
+      "music"
+    ],
+    "description": "Industry-leading noise cancelling that blocks out generator noise and traffic.",
+    "features": [
+      "Industry-leading ANC",
+      "Up to 30 hours battery",
+      "Quick charge: 10 min = 5 hours",
+      "Touch controls",
+      "Alexa & Google Assistant"
+    ],
+    "stock": 14,
+    "isNew": false,
+    "bestseller": false
+  },
+  {
+    "id": "5a203140-84fd-5c63-95d6-05d8a2915fe5",
+    "slug": "bose-quietcomfort-35-ii-headphones",
+    "name": "Bose QuietComfort 35 II Headphones",
+    "brand": "Bose",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bose_QuietComfort_35_II_Wireless_Headphones.jpg?width=640#shopnest=bose-quietcomfort-35-ii-headphones",
+    "category": "Audio",
+    "rating": {
+      "stars": 4.5,
+      "count": 652
+    },
+    "priceKobo": 31500000,
+    "compareAtPriceKobo": null,
+    "keywords": [
+      "headphones",
+      "bose",
+      "noise cancelling",
+      "anc",
+      "bluetooth"
+    ],
+    "description": "Famously comfortable noise-cancelling headphones for flights and long days.",
+    "features": [
+      "3 levels of noise cancelling",
+      "Up to 20 hours battery",
+      "Lightweight, plush comfort",
+      "Built-in mic for calls",
+      "Wired mode"
+    ],
+    "stock": 4,
+    "isNew": false,
+    "bestseller": false
+  },
+  {
+    "id": "698d844b-7f3f-5a02-94f8-3bde825e85c7",
+    "slug": "apple-airpods-pro-2nd-generation",
+    "name": "Apple AirPods Pro (2nd generation)",
+    "brand": "Apple",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/AirPods_Pro_%282nd_generation%29.jpg?width=640#shopnest=apple-airpods-pro-2nd-generation",
+    "category": "Audio",
+    "rating": {
+      "stars": 5.0,
+      "count": 2210
+    },
+    "priceKobo": 36500000,
+    "compareAtPriceKobo": 39500000,
+    "keywords": [
+      "earbuds",
+      "apple",
+      "airpods",
+      "noise cancelling",
+      "anc",
+      "iphone"
+    ],
+    "description": "AirPods Pro with up to 2x better noise cancelling and Adaptive Audio.",
+    "features": [
+      "Active noise cancelling",
+      "Adaptive transparency",
+      "Personalised spatial audio",
+      "USB-C MagSafe case",
+      "IP54"
+    ],
+    "stock": 25,
+    "isNew": false,
+    "bestseller": true
+  },
+  {
+    "id": "f53a2219-af85-5572-b86d-10488d0b2c93",
+    "slug": "samsung-galaxy-buds2-pro",
+    "name": "Samsung Galaxy Buds2 Pro",
+    "brand": "Samsung",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pair_of_lavender_Samsung_Galaxy_Buds2_Pro.jpg?width=640#shopnest=samsung-galaxy-buds2-pro",
+    "category": "Audio",
+    "rating": {
+      "stars": 4.5,
+      "count": 945
+    },
+    "priceKobo": 17500000,
+    "compareAtPriceKobo": null,
+    "keywords": [
+      "earbuds",
+      "samsung",
+      "galaxy buds",
+      "noise cancelling",
+      "anc"
+    ],
+    "description": "Compact ANC earbuds with 24-bit Hi-Fi sound and a comfy fit.",
+    "features": [
+      "Intelligent ANC",
+      "24-bit Hi-Fi audio",
+      "360 Audio",
+      "IPX7",
+      "Up to 29 hours with case"
+    ],
+    "stock": 9,
+    "isNew": false,
+    "bestseller": false
+  },
+  {
+    "id": "f38cc106-8bdd-543f-828b-2c455860c0c4",
+    "slug": "jbl-flip-4-bluetooth-speaker",
+    "name": "JBL Flip 4 Bluetooth Speaker",
+    "brand": "JBL",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/JBL_Flip_4.jpg?width=640#shopnest=jbl-flip-4-bluetooth-speaker",
+    "category": "Audio",
+    "rating": {
+      "stars": 4.5,
+      "count": 3480
+    },
+    "priceKobo": 8900000,
+    "compareAtPriceKobo": 9900000,
+    "keywords": [
+      "speaker",
+      "jbl",
+      "bluetooth",
+      "waterproof",
+      "party",
+      "portable"
+    ],
+    "description": "Waterproof JBL speaker with big bold sound, perfect for hangouts and beach days.",
+    "features": [
+      "JBL signature sound",
+      "IPX7 waterproof",
+      "12 hours playtime",
+      "JBL Connect+ for multiple speakers",
+      "Speakerphone"
+    ],
+    "stock": 40,
+    "isNew": false,
+    "bestseller": true
+  },
+  {
+    "id": "d9933249-d51c-5075-9e74-bc83ed7118fd",
+    "slug": "jbl-go-portable-speaker",
+    "name": "JBL Go Portable Speaker",
+    "brand": "JBL",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Speaker_JBL_GO.jpg?width=640#shopnest=jbl-go-portable-speaker",
+    "category": "Audio",
+    "rating": {
+      "stars": 4.0,
+      "count": 5210
+    },
+    "priceKobo": 3200000,
+    "compareAtPriceKobo": null,
+    "keywords": [
+      "speaker",
+      "jbl",
+      "bluetooth",
+      "mini",
+      "portable",
+      "budget"
+    ],
+    "description": "Pocket-size JBL speaker that punches above its weight.",
+    "features": [
+      "Ultra-compact",
+      "Bluetooth streaming",
+      "5 hours playtime",
+      "Speakerphone",
+      "Bright colours"
+    ],
+    "stock": 3,
+    "isNew": false,
+    "bestseller": true
+  },
+  {
+    "id": "d987d6f7-b371-517b-b7a8-0f2bd1ddcef3",
+    "slug": "apple-watch-gps-45mm",
+    "name": "Apple Watch, GPS, 45mm",
+    "brand": "Apple",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Apple_Watch.jpg?width=640#shopnest=apple-watch-gps-45mm",
+    "category": "Wearables",
+    "rating": {
+      "stars": 4.5,
+      "count": 734
+    },
+    "priceKobo": 52500000,
+    "compareAtPriceKobo": null,
+    "keywords": [
+      "smartwatch",
+      "apple",
+      "watch",
+      "fitness",
+      "health",
+      "iphone"
+    ],
+    "description": "The smartwatch for iPhone: fitness, health, notifications and Apple Pay on your wrist.",
+    "features": [
+      "Always-on Retina display",
+      "Heart rate & ECG",
+      "Sleep tracking",
+      "Water resistant 50m",
+      "Works with iPhone"
+    ],
+    "stock": 14,
+    "isNew": true,
+    "bestseller": false
+  },
+  {
+    "id": "a338b2bc-c892-5672-8126-1b996818f790",
+    "slug": "samsung-galaxy-watch6-classic-47mm",
+    "name": "Samsung Galaxy Watch6 Classic 47mm",
+    "brand": "Samsung",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Samsung_Galaxy_Watch_6_Classic_01.jpg?width=640#shopnest=samsung-galaxy-watch6-classic-47mm",
+    "category": "Wearables",
+    "rating": {
+      "stars": 4.5,
+      "count": 512
+    },
+    "priceKobo": 36500000,
+    "compareAtPriceKobo": 39900000,
+    "keywords": [
+      "smartwatch",
+      "samsung",
+      "galaxy watch",
+      "fitness",
+      "android"
+    ],
+    "description": "Classic watch looks with a rotating bezel, plus advanced health tracking.",
+    "features": [
+      "Rotating bezel",
+      "1.5\" Super AMOLED",
+      "Body composition & sleep coaching",
+      "Wear OS",
+      "Up to 40 hours battery"
+    ],
+    "stock": 4,
+    "isNew": false,
+    "bestseller": false
+  },
+  {
+    "id": "0846419b-4dc4-5d56-9e3c-b654990aa0f4",
+    "slug": "xiaomi-smart-band-7",
+    "name": "Xiaomi Smart Band 7",
+    "brand": "Xiaomi",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Xiaomi_Smart_Band_7.jpg?width=640#shopnest=xiaomi-smart-band-7",
+    "category": "Wearables",
+    "rating": {
+      "stars": 4.5,
+      "count": 4120
+    },
+    "priceKobo": 3800000,
+    "compareAtPriceKobo": 4500000,
     "keywords": [
       "fitness",
       "tracker",
       "band",
+      "xiaomi",
       "steps",
-      "health"
+      "budget"
     ],
-    "description": "A light fitness band that tracks steps, heart rate and sleep, with two weeks of battery.",
+    "description": "Best-selling fitness band with a big AMOLED display and two-week battery.",
     "features": [
-      "Step, heart rate and sleep tracking",
-      "Notifications for calls & WhatsApp",
-      "14 days battery",
+      "1.62\" AMOLED display",
+      "110+ workout modes",
+      "SpO2 & heart rate",
+      "Up to 14 days battery",
       "5ATM water resistant"
     ],
     "stock": 25,
@@ -642,555 +891,527 @@ export const products = [
     "bestseller": true
   },
   {
-    "id": "9c3e14fb-19bd-5a2e-bf97-70b55593e6dc",
-    "slug": "pulse-watch-ultra-rugged-smartwatch",
-    "name": "Pulse Watch Ultra Rugged Smartwatch",
-    "image": "/images/products/pulse-watch-ultra-rugged-smartwatch.svg",
-    "category": "Wearables",
-    "rating": {
-      "stars": 5.0,
-      "count": 302
-    },
-    "priceKobo": 23500000,
-    "compareAtPriceKobo": 25900000,
-    "keywords": [
-      "smartwatch",
-      "watch",
-      "gps",
-      "outdoor",
-      "rugged"
-    ],
-    "description": "Rugged GPS smartwatch built for running, hiking and the gym, with a titanium-look case.",
-    "features": [
-      "Dual-band GPS",
-      "1.5\" sapphire-glass display",
-      "Up to 14 days battery",
-      "100m water resistant",
-      "Compass & altimeter"
-    ],
-    "stock": 9,
-    "isNew": false,
-    "bestseller": false
-  },
-  {
-    "id": "7cc9d88c-c851-577c-b6c3-5353f7ab95a9",
-    "slug": "visionx-vr-headset",
-    "name": "VisionX VR Headset",
-    "image": "/images/products/visionx-vr-headset.svg",
+    "id": "6231d400-d901-520c-b1bf-4fb4fd68f81a",
+    "slug": "meta-quest-3-128gb-vr-headset",
+    "name": "Meta Quest 3 128GB VR Headset",
+    "brand": "Meta",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Meta_Quest_3_-_3.jpg?width=640#shopnest=meta-quest-3-128gb-vr-headset",
     "category": "Wearables",
     "rating": {
       "stars": 4.5,
-      "count": 145
+      "count": 214
     },
-    "priceKobo": 42000000,
+    "priceKobo": 98500000,
     "compareAtPriceKobo": null,
     "keywords": [
       "vr",
       "virtual reality",
+      "meta",
+      "quest",
       "gaming",
-      "headset"
+      "mixed reality"
     ],
-    "description": "Standalone VR headset: no PC or cables needed for games, fitness and movies.",
+    "description": "Mixed-reality headset: play games, work out and watch movies on a giant virtual screen.",
     "features": [
-      "Standalone, no PC needed",
-      "4K+ display",
-      "128GB storage",
-      "Two motion controllers",
-      "Hand tracking"
-    ],
-    "stock": 40,
-    "isNew": false,
-    "bestseller": false
-  },
-  {
-    "id": "04ff1bb7-f76b-5aa3-842d-7769ef13a0e1",
-    "slug": "playbox-5-console-1tb",
-    "name": "PlayBox 5 Console, 1TB",
-    "image": "/images/products/playbox-5-console-1tb.svg",
-    "category": "Gaming",
-    "rating": {
-      "stars": 5.0,
-      "count": 742
-    },
-    "priceKobo": 86500000,
-    "compareAtPriceKobo": 92000000,
-    "keywords": [
-      "console",
-      "gaming",
-      "playstation",
-      "games",
-      "4k"
-    ],
-    "description": "Next-gen gaming console with 4K gaming at up to 120fps and lightning-fast loading.",
-    "features": [
-      "4K gaming up to 120fps",
-      "1TB SSD",
-      "Ray tracing",
-      "Wireless controller included",
-      "Blu-ray drive"
-    ],
-    "stock": 3,
-    "isNew": false,
-    "bestseller": false
-  },
-  {
-    "id": "4582e2a2-8ae6-5551-8ccc-fccf6cb96854",
-    "slug": "propad-wireless-controller",
-    "name": "ProPad Wireless Controller",
-    "image": "/images/products/propad-wireless-controller.svg",
-    "category": "Gaming",
-    "rating": {
-      "stars": 4.5,
-      "count": 1106
-    },
-    "priceKobo": 7900000,
-    "compareAtPriceKobo": null,
-    "keywords": [
-      "controller",
-      "gamepad",
-      "gaming",
-      "wireless"
-    ],
-    "description": "Wireless controller with haptic feedback and adaptive triggers. Works with console and PC.",
-    "features": [
-      "Haptic feedback",
-      "Adaptive triggers",
-      "Built-in mic",
-      "USB-C charging",
-      "PC & console compatible"
-    ],
-    "stock": 14,
-    "isNew": true,
-    "bestseller": false
-  },
-  {
-    "id": "42f48d18-dce0-5d8a-933f-3fb472135ad8",
-    "slug": "retro-handheld-game-console",
-    "name": "Retro Handheld Game Console",
-    "image": "/images/products/retro-handheld-game-console.svg",
-    "category": "Gaming",
-    "rating": {
-      "stars": 4.0,
-      "count": 865
-    },
-    "priceKobo": 4500000,
-    "compareAtPriceKobo": 5500000,
-    "keywords": [
-      "handheld",
-      "retro",
-      "gaming",
-      "games"
-    ],
-    "description": "Pocket-size handheld loaded with classic games, plus HDMI out to play on the TV.",
-    "features": [
-      "3.5\" IPS screen",
-      "Thousands of classic games",
-      "HDMI TV output",
-      "Rechargeable battery",
-      "2-player mode"
-    ],
-    "stock": 4,
-    "isNew": false,
-    "bestseller": false
-  },
-  {
-    "id": "dd7d72de-a6ee-5093-a01b-12739794c9cc",
-    "slug": "43-smart-android-tv-full-hd",
-    "name": "43\" Smart Android TV, Full HD",
-    "image": "/images/products/43-smart-android-tv-full-hd.svg",
-    "category": "TV & Home",
-    "rating": {
-      "stars": 4.5,
-      "count": 1580
-    },
-    "priceKobo": 33500000,
-    "compareAtPriceKobo": 36500000,
-    "keywords": [
-      "tv",
-      "television",
-      "smart tv",
-      "android",
-      "netflix"
-    ],
-    "description": "A 43\" smart TV with Netflix, YouTube and Showmax built in, plus voice remote.",
-    "features": [
-      "43\" Full HD LED",
-      "Android TV with Google Play",
-      "Netflix, YouTube, Showmax",
-      "Voice remote",
-      "3× HDMI, 2× USB"
-    ],
-    "stock": 25,
-    "isNew": false,
-    "bestseller": true
-  },
-  {
-    "id": "f6da9864-390f-5847-844e-3f3b01391bb8",
-    "slug": "55-4k-uhd-smart-tv",
-    "name": "55\" 4K UHD Smart TV",
-    "image": "/images/products/55-4k-uhd-smart-tv.svg",
-    "category": "TV & Home",
-    "rating": {
-      "stars": 4.5,
-      "count": 934
-    },
-    "priceKobo": 58500000,
-    "compareAtPriceKobo": 64900000,
-    "keywords": [
-      "tv",
-      "television",
-      "smart tv",
-      "4k",
-      "netflix"
-    ],
-    "description": "Stunning 4K picture with HDR and slim bezels, the centrepiece of any living room.",
-    "features": [
-      "55\" 4K UHD",
-      "HDR10 & Dolby Vision",
-      "Smart TV with apps",
-      "Dolby Audio",
-      "Bezel-less design"
+      "Full-colour mixed reality",
+      "4K+ Infinite Display",
+      "Snapdragon XR2 Gen 2",
+      "Touch Plus controllers",
+      "No PC needed"
     ],
     "stock": 9,
     "isNew": false,
     "bestseller": false
   },
   {
-    "id": "84e2d958-3528-5ae9-8f0e-4cd32bc28bb1",
-    "slug": "mesh-wifi-6-router",
-    "name": "Mesh WiFi 6 Router",
-    "image": "/images/products/mesh-wifi-6-router.svg",
-    "category": "TV & Home",
+    "id": "a9529265-8337-50a3-b8e2-d0f45b405776",
+    "slug": "sony-playstation-5-console-with-dualsense",
+    "name": "Sony PlayStation 5 Console with DualSense",
+    "brand": "Sony",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/PlayStation_5_and_DualSense.jpg?width=640#shopnest=sony-playstation-5-console-with-dualsense",
+    "category": "Gaming",
     "rating": {
-      "stars": 4.5,
-      "count": 512
+      "stars": 5.0,
+      "count": 1288
     },
-    "priceKobo": 9800000,
-    "compareAtPriceKobo": null,
+    "priceKobo": 98500000,
+    "compareAtPriceKobo": 105000000,
     "keywords": [
-      "router",
-      "wifi",
-      "internet",
-      "network",
-      "mesh"
+      "console",
+      "playstation",
+      "ps5",
+      "sony",
+      "gaming",
+      "4k"
     ],
-    "description": "Fast, stable WiFi 6 that reaches every room. Works with Starlink, MTN, Airtel and fibre.",
+    "description": "Next-gen PS5 with ultra-fast SSD loading, 4K gaming and the DualSense controller.",
     "features": [
-      "WiFi 6, up to 3,000Mbps",
-      "Covers up to 3,000 sq ft",
-      "Connect 100+ devices",
-      "Parental controls",
-      "Easy app setup"
+      "4K gaming up to 120fps",
+      "Ultra-high speed SSD",
+      "Ray tracing",
+      "DualSense controller included",
+      "Disc edition"
     ],
     "stock": 40,
     "isNew": false,
     "bestseller": false
   },
   {
-    "id": "8a579019-92cb-5cc3-a68c-030b03cdae5c",
-    "slug": "smart-led-bulb-2-pack",
-    "name": "Smart LED Bulb, 2-Pack",
-    "image": "/images/products/smart-led-bulb-2-pack.svg",
+    "id": "5176db23-5193-55d0-98cc-78b81fee220b",
+    "slug": "sony-dualsense-wireless-controller",
+    "name": "Sony DualSense Wireless Controller",
+    "brand": "Sony",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/DualSense_Wireless_Controller_Cobalt_Blue.jpg?width=640#shopnest=sony-dualsense-wireless-controller",
+    "category": "Gaming",
+    "rating": {
+      "stars": 4.5,
+      "count": 1544
+    },
+    "priceKobo": 9500000,
+    "compareAtPriceKobo": null,
+    "keywords": [
+      "controller",
+      "dualsense",
+      "ps5",
+      "playstation",
+      "gaming"
+    ],
+    "description": "Feel every game with haptic feedback and adaptive triggers.",
+    "features": [
+      "Haptic feedback",
+      "Adaptive triggers",
+      "Built-in microphone",
+      "USB-C rechargeable",
+      "Cobalt Blue"
+    ],
+    "stock": 3,
+    "isNew": false,
+    "bestseller": true
+  },
+  {
+    "id": "5fce5602-d9e7-5308-9fad-b81907b883a7",
+    "slug": "microsoft-xbox-series-x-1tb",
+    "name": "Microsoft Xbox Series X 1TB",
+    "brand": "Microsoft",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Xbox_Series_X_2.jpg?width=640#shopnest=microsoft-xbox-series-x-1tb",
+    "category": "Gaming",
+    "rating": {
+      "stars": 4.5,
+      "count": 512
+    },
+    "priceKobo": 93500000,
+    "compareAtPriceKobo": null,
+    "keywords": [
+      "console",
+      "xbox",
+      "microsoft",
+      "gaming",
+      "4k",
+      "game pass"
+    ],
+    "description": "The most powerful Xbox ever, with 4K gaming and Game Pass.",
+    "features": [
+      "True 4K gaming",
+      "Up to 120fps",
+      "1TB custom SSD",
+      "Quick Resume",
+      "4K Blu-ray drive"
+    ],
+    "stock": 14,
+    "isNew": false,
+    "bestseller": false
+  },
+  {
+    "id": "7faea63b-ba72-5395-acd3-a18cbe8e45f4",
+    "slug": "nintendo-switch-oled-model",
+    "name": "Nintendo Switch OLED Model",
+    "brand": "Nintendo",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo_Switch_OLED_model_%28white%29.jpg?width=640#shopnest=nintendo-switch-oled-model",
+    "category": "Gaming",
+    "rating": {
+      "stars": 5.0,
+      "count": 868
+    },
+    "priceKobo": 48500000,
+    "compareAtPriceKobo": 52500000,
+    "keywords": [
+      "console",
+      "nintendo",
+      "switch",
+      "handheld",
+      "gaming",
+      "family"
+    ],
+    "description": "Play at home on the TV or on the go with a vibrant 7\" OLED screen.",
+    "features": [
+      "7\" OLED screen",
+      "Play on TV, tabletop or handheld",
+      "64GB storage",
+      "Wide adjustable stand",
+      "Enhanced audio"
+    ],
+    "stock": 4,
+    "isNew": true,
+    "bestseller": false
+  },
+  {
+    "id": "e2d17a78-48de-5336-9229-2dc74bf134fa",
+    "slug": "asus-rog-ally-handheld-gaming-pc",
+    "name": "ASUS ROG Ally Handheld Gaming PC",
+    "brand": "ASUS",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/ROG_ALLY_-_2.jpg?width=640#shopnest=asus-rog-ally-handheld-gaming-pc",
+    "category": "Gaming",
+    "rating": {
+      "stars": 4.5,
+      "count": 196
+    },
+    "priceKobo": 84500000,
+    "compareAtPriceKobo": null,
+    "keywords": [
+      "handheld",
+      "asus",
+      "rog",
+      "gaming",
+      "pc",
+      "steam"
+    ],
+    "description": "A full Windows gaming PC in your hands: play your Steam and Xbox games anywhere.",
+    "features": [
+      "7\" 1080p 120Hz display",
+      "AMD Ryzen Z1 Extreme",
+      "512GB SSD",
+      "Windows 11",
+      "Xbox Game Pass ready"
+    ],
+    "stock": 25,
+    "isNew": false,
+    "bestseller": false
+  },
+  {
+    "id": "86b75c71-ceba-598f-bbbc-4e2645eabe77",
+    "slug": "lg-55-4k-oled-smart-tv",
+    "name": "LG 55\" 4K OLED Smart TV",
+    "brand": "LG",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/LG_4K_Curved_OLED_TV_%2815021278560%29.jpg?width=640#shopnest=lg-55-4k-oled-smart-tv",
     "category": "TV & Home",
     "rating": {
-      "stars": 4.0,
-      "count": 1320
+      "stars": 5.0,
+      "count": 302
     },
-    "priceKobo": 1550000,
-    "compareAtPriceKobo": 1900000,
+    "priceKobo": 165000000,
+    "compareAtPriceKobo": 185000000,
     "keywords": [
-      "smart home",
-      "bulb",
-      "light",
-      "led",
-      "wifi"
+      "tv",
+      "television",
+      "lg",
+      "oled",
+      "4k",
+      "smart tv",
+      "netflix"
     ],
-    "description": "Colour-changing smart bulbs you control from your phone or by voice.",
+    "description": "Perfect blacks and infinite contrast: the ultimate TV for movies and football.",
     "features": [
-      "16 million colours",
-      "App & voice control",
-      "Schedules and scenes",
-      "Energy-saving LED",
-      "No hub needed"
+      "55\" 4K OLED",
+      "Dolby Vision & Dolby Atmos",
+      "webOS with Netflix, YouTube, Showmax",
+      "Magic Remote",
+      "4× HDMI 2.1"
+    ],
+    "stock": 9,
+    "isNew": false,
+    "bestseller": false
+  },
+  {
+    "id": "536c818c-e34a-5182-a19d-9d1ed5659b8e",
+    "slug": "tp-link-archer-ax1500-wifi-6-router",
+    "name": "TP-Link Archer AX1500 WiFi 6 Router",
+    "brand": "TP-Link",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/TP-Link_AX1500_Wi-Fi_6_Router_Front.jpg?width=640#shopnest=tp-link-archer-ax1500-wifi-6-router",
+    "category": "TV & Home",
+    "rating": {
+      "stars": 4.5,
+      "count": 1102
+    },
+    "priceKobo": 6500000,
+    "compareAtPriceKobo": null,
+    "keywords": [
+      "router",
+      "wifi",
+      "tp-link",
+      "internet",
+      "network",
+      "wifi 6"
+    ],
+    "description": "Faster, more stable WiFi 6 for streaming and video calls. Works with Starlink, MTN and fibre.",
+    "features": [
+      "WiFi 6, up to 1.5Gbps",
+      "4 antennas for better coverage",
+      "Connect more devices",
+      "Easy Tether app setup",
+      "Parental controls"
+    ],
+    "stock": 40,
+    "isNew": false,
+    "bestseller": false
+  },
+  {
+    "id": "1335f4f2-9dfc-5c16-a1d7-06ab1dca4079",
+    "slug": "amazon-echo-dot-5th-gen-with-clock",
+    "name": "Amazon Echo Dot (5th Gen) with Clock",
+    "brand": "Amazon",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amazon_Echo_Dot_5th_Generation_With_Clock.jpg?width=640#shopnest=amazon-echo-dot-5th-gen-with-clock",
+    "category": "TV & Home",
+    "rating": {
+      "stars": 4.5,
+      "count": 648
+    },
+    "priceKobo": 7500000,
+    "compareAtPriceKobo": 8500000,
+    "keywords": [
+      "smart speaker",
+      "alexa",
+      "amazon",
+      "echo",
+      "smart home",
+      "clock"
+    ],
+    "description": "Compact Alexa smart speaker with an LED clock: music, timers and smart home control.",
+    "features": [
+      "Alexa voice assistant",
+      "LED clock display",
+      "Improved bass",
+      "Smart home control",
+      "Temperature sensor"
     ],
     "stock": 3,
     "isNew": false,
     "bestseller": false
   },
   {
-    "id": "8e615aa8-486a-5163-b7f7-3b7d60325edf",
-    "slug": "snapshot-z50-mirrorless-camera-kit",
-    "name": "SnapShot Z50 Mirrorless Camera Kit",
-    "image": "/images/products/snapshot-z50-mirrorless-camera-kit.svg",
+    "id": "7cc62716-0eee-5477-bcb0-01bcfdea695d",
+    "slug": "canon-eos-r50-mirrorless-camera-with-18-45mm",
+    "name": "Canon EOS R50 Mirrorless Camera with 18-45mm",
+    "brand": "Canon",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Canon_EOS_R50_%2852694437103%29.jpg?width=640#shopnest=canon-eos-r50-mirrorless-camera-with-18-45mm",
     "category": "Cameras",
     "rating": {
       "stars": 5.0,
       "count": 233
     },
-    "priceKobo": 98500000,
-    "compareAtPriceKobo": 108000000,
+    "priceKobo": 115000000,
+    "compareAtPriceKobo": 125000000,
     "keywords": [
       "camera",
+      "canon",
       "mirrorless",
       "photography",
       "4k",
-      "video"
+      "content"
     ],
-    "description": "A mirrorless camera kit for creators, with 4K video, flip screen and an 18-55mm lens.",
+    "description": "Lightweight mirrorless camera built for creators, with 4K video and a flip screen.",
     "features": [
-      "24MP APS-C sensor",
-      "4K 30fps video",
-      "Flip-out touchscreen",
-      "18-55mm kit lens",
-      "WiFi & Bluetooth transfer"
+      "24.2MP APS-C sensor",
+      "4K 30p video",
+      "Vari-angle touchscreen",
+      "Dual Pixel autofocus",
+      "RF-S 18-45mm lens"
     ],
     "stock": 14,
     "isNew": false,
     "bestseller": false
   },
   {
-    "id": "2f9867ab-de9d-5619-8bb2-9ec9fd7110e5",
-    "slug": "action-cam-4k-waterproof",
-    "name": "Action Cam 4K Waterproof",
-    "image": "/images/products/action-cam-4k-waterproof.svg",
+    "id": "0cb84d41-7be9-5f2a-b442-6b051ed916c8",
+    "slug": "gopro-hero9-black",
+    "name": "GoPro HERO9 Black",
+    "brand": "GoPro",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/GoPro_Hero_9_Black_-_Front_2.jpg?width=640#shopnest=gopro-hero9-black",
     "category": "Cameras",
     "rating": {
       "stars": 4.5,
-      "count": 678
+      "count": 512
     },
-    "priceKobo": 14500000,
+    "priceKobo": 38500000,
     "compareAtPriceKobo": null,
     "keywords": [
       "action camera",
       "gopro",
       "4k",
+      "5k",
       "waterproof",
       "video"
     ],
-    "description": "Rugged 4K action camera with stabilisation, waterproof without a case.",
+    "description": "Tough action camera with 5K video, front screen and HyperSmooth stabilisation.",
     "features": [
-      "4K60 video",
-      "Image stabilisation",
+      "5K video, 20MP photos",
+      "HyperSmooth 3.0",
+      "Front-facing screen",
       "Waterproof to 10m",
-      "Dual screens",
-      "Mounts included"
+      "Live streaming"
     ],
     "stock": 4,
-    "isNew": true,
+    "isNew": false,
     "bestseller": false
   },
   {
-    "id": "433187e3-68a3-52b2-87d8-8c38e9253d6a",
-    "slug": "skymini-4k-camera-drone",
-    "name": "SkyMini 4K Camera Drone",
-    "image": "/images/products/skymini-4k-camera-drone.svg",
+    "id": "9bf7cbd2-4b16-54f9-bb85-099bafd1b778",
+    "slug": "dji-mini-4-pro-drone",
+    "name": "DJI Mini 4 Pro Drone",
+    "brand": "DJI",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2024_Dron_DJI_Mini_4_Pro_%2805%29.jpg?width=640#shopnest=dji-mini-4-pro-drone",
     "category": "Cameras",
     "rating": {
-      "stars": 4.5,
+      "stars": 5.0,
       "count": 167
     },
-    "priceKobo": 52000000,
-    "compareAtPriceKobo": 57500000,
+    "priceKobo": 125000000,
+    "compareAtPriceKobo": 135000000,
     "keywords": [
       "drone",
+      "dji",
       "camera",
       "4k",
       "aerial",
       "video"
     ],
-    "description": "Lightweight foldable drone with 4K camera and 30-minute flight time.",
+    "description": "Under-249g drone with 4K/60fps HDR video and omnidirectional obstacle sensing.",
     "features": [
-      "4K/30fps gimbal camera",
-      "Up to 30 min flight",
-      "10km video range",
-      "Return-to-home GPS",
-      "Foldable, under 250g"
+      "4K/60fps HDR video",
+      "Omnidirectional obstacle sensing",
+      "Up to 34 min flight",
+      "20km video transmission",
+      "Under 249g"
     ],
     "stock": 25,
-    "isNew": false,
+    "isNew": true,
     "bestseller": false
   },
   {
-    "id": "927b9e9b-7174-55f6-bb43-56d56f4c1210",
-    "slug": "hd-webcam-1080p-with-mic",
-    "name": "HD Webcam 1080p with Mic",
-    "image": "/images/products/hd-webcam-1080p-with-mic.svg",
+    "id": "633037bb-8f56-511a-b441-58c42157736e",
+    "slug": "logitech-c922-pro-stream-webcam",
+    "name": "Logitech C922 Pro Stream Webcam",
+    "brand": "Logitech",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Webcam_%28Logitech_c922%29.jpg?width=640#shopnest=logitech-c922-pro-stream-webcam",
     "category": "Cameras",
     "rating": {
       "stars": 4.5,
       "count": 1033
     },
-    "priceKobo": 3950000,
+    "priceKobo": 9500000,
     "compareAtPriceKobo": null,
     "keywords": [
       "webcam",
-      "camera",
+      "logitech",
+      "streaming",
       "zoom",
       "video call",
       "work"
     ],
-    "description": "Sharp 1080p webcam with built-in mic for Zoom, Teams and Google Meet.",
+    "description": "Full HD webcam for streaming, Zoom and Teams, with a tripod included.",
     "features": [
-      "1080p 30fps",
-      "Dual noise-reducing mics",
+      "1080p 30fps / 720p 60fps",
+      "Stereo mics",
       "Auto light correction",
-      "Privacy cover",
-      "Plug and play USB"
+      "Tripod included",
+      "Plug and play"
     ],
     "stock": 9,
     "isNew": false,
     "bestseller": false
   },
   {
-    "id": "e73ee5d7-97cc-55c8-a995-1aca1e75e793",
-    "slug": "18-ring-light-with-tripod",
-    "name": "18\" Ring Light with Tripod",
-    "image": "/images/products/18-ring-light-with-tripod.svg",
-    "category": "Cameras",
+    "id": "574648ee-6142-536c-a702-859f635802e4",
+    "slug": "oraimo-power-bank-20-000mah",
+    "name": "Oraimo Power Bank 20,000mAh",
+    "brand": "Oraimo",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Oraimo_power_bank.jpg?width=640#shopnest=oraimo-power-bank-20-000mah",
+    "category": "Power & Accessories",
     "rating": {
       "stars": 4.5,
-      "count": 1544
+      "count": 6210
     },
-    "priceKobo": 3400000,
-    "compareAtPriceKobo": 4200000,
+    "priceKobo": 2450000,
+    "compareAtPriceKobo": 2800000,
     "keywords": [
-      "ring light",
-      "tripod",
-      "content",
-      "tiktok",
-      "photography"
+      "power bank",
+      "oraimo",
+      "battery",
+      "nepa",
+      "charger",
+      "portable"
     ],
-    "description": "Bright, adjustable ring light with a tall tripod and phone holder: perfect for TikTok, makeup and video calls.",
+    "description": "A trusted power bank to keep your phone alive through power outages.",
     "features": [
-      "18\" dimmable LED ring",
-      "3 colour modes",
-      "Tripod up to 2m",
-      "Phone holder & remote",
-      "USB powered"
+      "20,000mAh capacity",
+      "Fast charging",
+      "Dual USB output",
+      "LED battery indicator",
+      "Charges most phones 4+ times"
     ],
     "stock": 40,
     "isNew": false,
     "bestseller": true
   },
   {
-    "id": "717b0d74-77a1-5dc9-8968-5eda6f099d55",
-    "slug": "powercore-20-000mah-power-bank",
-    "name": "PowerCore 20,000mAh Power Bank",
-    "image": "/images/products/powercore-20-000mah-power-bank.svg",
+    "id": "32630141-223c-5d73-94c5-1c64f435f776",
+    "slug": "anker-powercore-5000-mini-power-bank",
+    "name": "Anker PowerCore 5000 Mini Power Bank",
+    "brand": "Anker",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2023_Powerbank_Anker_Powercore_5000mAh.jpg?width=640#shopnest=anker-powercore-5000-mini-power-bank",
     "category": "Power & Accessories",
     "rating": {
       "stars": 4.5,
-      "count": 5621
+      "count": 2480
     },
-    "priceKobo": 2850000,
-    "compareAtPriceKobo": 3300000,
+    "priceKobo": 1850000,
+    "compareAtPriceKobo": null,
     "keywords": [
       "power bank",
-      "charger",
+      "anker",
       "battery",
-      "nepa",
+      "mini",
       "portable"
     ],
-    "description": "A high-capacity power bank to keep your phone alive through power outages: charges most phones 4+ times.",
+    "description": "Lipstick-size Anker power bank for a quick top-up on the go.",
     "features": [
-      "20,000mAh capacity",
-      "22.5W fast charging",
-      "USB-C + 2× USB-A",
-      "Digital battery display",
-      "Charges 3 devices at once"
+      "5,000mAh capacity",
+      "Ultra-compact",
+      "PowerIQ fast charging",
+      "Anker MultiProtect safety"
     ],
     "stock": 3,
     "isNew": false,
     "bestseller": true
   },
   {
-    "id": "ad0b61d9-8084-53e5-bcf8-ebb5c580fe80",
-    "slug": "powercore-40-000mah-mega-power-bank",
-    "name": "PowerCore 40,000mAh Mega Power Bank",
-    "image": "/images/products/powercore-40-000mah-mega-power-bank.svg",
+    "id": "3fe3da22-e89b-5fd9-8229-9554054277be",
+    "slug": "anker-powerport-40w-5-port-usb-charger",
+    "name": "Anker PowerPort 40W 5-Port USB Charger",
+    "brand": "Anker",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Anker-PowerPort-40W-5-Port-USB-Ladegeraet.2.jpg?width=640#shopnest=anker-powerport-40w-5-port-usb-charger",
     "category": "Power & Accessories",
     "rating": {
       "stars": 4.5,
-      "count": 1874
+      "count": 1544
     },
-    "priceKobo": 5200000,
-    "compareAtPriceKobo": null,
+    "priceKobo": 2950000,
+    "compareAtPriceKobo": 3400000,
     "keywords": [
-      "power bank",
-      "laptop",
-      "battery",
-      "nepa"
+      "charger",
+      "anker",
+      "usb",
+      "multi-port",
+      "family"
     ],
-    "description": "Huge-capacity power bank that can even charge laptops: your backup when there's no light.",
+    "description": "Charge five devices at once from one plug: perfect for families and offices.",
     "features": [
-      "40,000mAh capacity",
-      "65W USB-C laptop charging",
-      "Built-in LED torch",
-      "4 outputs",
-      "Fast recharge"
+      "5 USB ports, 40W total",
+      "PowerIQ smart charging",
+      "Compact desktop design",
+      "Overheat & surge protection"
     ],
     "stock": 14,
     "isNew": false,
-    "bestseller": true
-  },
-  {
-    "id": "b894278b-e1cf-51c7-8a10-62d6918df5cf",
-    "slug": "65w-gan-fast-charger-3-port",
-    "name": "65W GaN Fast Charger, 3-Port",
-    "image": "/images/products/65w-gan-fast-charger-3-port.svg",
-    "category": "Power & Accessories",
-    "rating": {
-      "stars": 5.0,
-      "count": 2210
-    },
-    "priceKobo": 2450000,
-    "compareAtPriceKobo": 2900000,
-    "keywords": [
-      "charger",
-      "fast charger",
-      "usb-c",
-      "gan",
-      "laptop"
-    ],
-    "description": "One compact charger for your phone, tablet and laptop at the same time.",
-    "features": [
-      "65W total output",
-      "2× USB-C + 1× USB-A",
-      "GaN: 50% smaller",
-      "Overheat protection",
-      "UK 3-pin plug"
-    ],
-    "stock": 4,
-    "isNew": false,
-    "bestseller": true
-  },
-  {
-    "id": "578ed8d1-f9d3-5106-a57d-87e17b0f00d6",
-    "slug": "braided-usb-c-cable-2m-2-pack",
-    "name": "Braided USB-C Cable, 2m (2-Pack)",
-    "image": "/images/products/braided-usb-c-cable-2m-2-pack.svg",
-    "category": "Power & Accessories",
-    "rating": {
-      "stars": 4.5,
-      "count": 3480
-    },
-    "priceKobo": 750000,
-    "compareAtPriceKobo": null,
-    "keywords": [
-      "cable",
-      "usb-c",
-      "charging",
-      "accessories"
-    ],
-    "description": "Tough braided cables that survive daily bending, with fast charging support.",
-    "features": [
-      "2 × 2-metre cables",
-      "Up to 100W charging",
-      "Nylon braided",
-      "USB-C to USB-C"
-    ],
-    "stock": 25,
-    "isNew": true,
     "bestseller": true
   }
 ];

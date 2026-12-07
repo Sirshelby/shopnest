@@ -7,9 +7,8 @@
 </defs>
 <rect width="600" height="600" fill="url(#bg)"/>
 <ellipse cx="300" cy="520" rx="190" ry="22" fill="#0f172a" opacity=".10"/>
-<rect x="190" y="100" width="16" height="190" rx="8" fill="#c6c8c9" transform="rotate(-12 198 290)"/>
-<rect x="394" y="100" width="16" height="190" rx="8" fill="#c6c8c9" transform="rotate(12 402 290)"/>
-<rect x="290" y="90" width="16" height="200" rx="8" fill="#c6c8c9"/>
-<rect x="110" y="280" width="380" height="150" rx="30" fill="url(#body)"/>
-<circle cx="170" cy="390" r="8" fill="#22c55e"/><circle cx="215" cy="390" r="8" fill="#22c55e"/><circle cx="260" cy="390" r="8" fill="#22c55e"/><circle cx="305" cy="390" r="8" fill="#22c55e"/><circle cx="350" cy="390" r="8" fill="#22c55e"/><circle cx="395" cy="390" r="8" fill="#22c55e"/>
+<path d="M150 260 q150 -60 300 0 q60 20 70 140 q8 80 -60 80 q-40 0 -70 -60 h-180 q-30 60 -70 60 q-68 0 -60 -80 q10 -120 70 -140z" fill="url(#body)"/>
+<rect x="190" y="300" width="70" height="22" rx="8" fill="#7c7d7e"/><rect x="214" y="276" width="22" height="70" rx="8" fill="#7c7d7e"/>
+<circle cx="390" cy="290" r="13" fill="#22c55e"/><circle cx="420" cy="318" r="13" fill="#ef4444"/><circle cx="360" cy="318" r="13" fill="#3b82f6"/><circle cx="390" cy="346" r="13" fill="#eab308"/>
+<circle cx="260" cy="380" r="26" fill="#7c7d7e"/><circle cx="340" cy="380" r="26" fill="#7c7d7e"/>
 </svg>
