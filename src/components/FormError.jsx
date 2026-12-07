@@ -1,0 +1,5 @@
+import { AlertCircle } from 'lucide-react'
+export default function FormError({ children }) {
+  if (!children) return null
+  return <div role="alert" className="mb-4 flex items-start gap-2 rounded-xl bg-red-50 p-3 text-sm text-red-700"><AlertCircle className="mt-0.5 size-4 shrink-0" />{children}</div>
+}
