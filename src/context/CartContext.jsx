@@ -36,7 +36,7 @@ export function CartProvider({ children }) {
     return {
       items,
       count: items.reduce((s, i) => s + i.quantity, 0),
-      subtotal: items.reduce((s, i) => s + i.quantity * i.product.priceCents, 0),
+      subtotal: items.reduce((s, i) => s + i.quantity * i.product.priceKobo, 0),
       add: (productId, quantity = 1) =>
         setCart((c) => {
           const hit = c.find((i) => i.productId === productId)

@@ -56,7 +56,7 @@ export default function Orders() {
                         <Link to={`/product/${i.slug}`} className="grid size-20 place-items-center rounded-xl bg-slate-50 p-2"><img src={i.image} alt="" className="max-h-full object-contain" /></Link>
                         <div className="min-w-0 flex-1">
                           <Link to={`/product/${i.slug}`} className="font-medium text-slate-900 hover:text-brand-600">{i.name}</Link>
-                          <p className="text-sm text-slate-500">Qty {i.quantity} · {formatMoney(i.priceCents)} each</p>
+                          <p className="text-sm text-slate-500">Qty {i.quantity} · {formatMoney(i.priceKobo ?? 0)} each</p>
                         </div>
                         <button onClick={() => buyAgain(i)} className="btn-outline py-2"><RotateCcw className="size-4" /> Buy it again</button>
                       </li>

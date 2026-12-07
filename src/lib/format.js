@@ -1,8 +1,9 @@
-export const formatMoney = (cents) =>
-  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(cents / 100)
+const naira = new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', minimumFractionDigits: 0, maximumFractionDigits: 0 })
+// Amounts are stored in kobo (₦1 = 100 kobo).
+export const formatMoney = (kobo) => naira.format(Math.round(kobo / 100))
 
 export const formatDate = (iso, opts = { month: 'short', day: 'numeric', year: 'numeric' }) =>
-  new Date(iso).toLocaleDateString('en-US', opts)
+  new Date(iso).toLocaleDateString('en-NG', opts)
 
 export const addDays = (date, days) => {
   const d = new Date(date)

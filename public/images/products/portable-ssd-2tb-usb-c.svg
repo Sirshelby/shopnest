@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs>
+<radialGradient id="bg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6f9"/></radialGradient>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#557ae1"/><stop offset="1" stop-color="#153aa2"/></linearGradient>
+<linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#f97316"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="600" height="600" fill="url(#bg)"/>
+<ellipse cx="300" cy="520" rx="190" ry="22" fill="#0f172a" opacity=".10"/>
+<rect x="150" y="160" width="300" height="300" rx="34" transform="rotate(-8 300 310)" fill="url(#body)"/>
+<rect x="190" y="210" width="220" height="80" rx="12" transform="rotate(-8 300 310)" fill="#0f2a76"/>
+<text x="300" y="265" transform="rotate(-8 300 310)" font-family="Arial" font-weight="800" font-size="42" fill="#fff" text-anchor="middle">2TB</text>
+</svg>

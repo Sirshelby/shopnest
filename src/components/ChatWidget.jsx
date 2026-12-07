@@ -11,7 +11,7 @@ import { formatMoney } from '../lib/format'
 const bySlug = Object.fromEntries(products.map((p) => [p.slug, p]))
 const STORAGE_KEY = 'sn_chat'
 const greeting = { role: 'assistant', content: "Hi! I'm Nova, your ShopNest shopping assistant. What can I help you find today?" }
-const suggestions = ['Gift ideas under $30', 'Best kitchen appliances', 'Comfortable running shoes', "What's your return policy?"]
+const suggestions = ['Phones under ₦250,000', 'Best laptop for a student', 'Power bank for NEPA outages', 'Do you deliver to Abuja?']
 
 function MiniProduct({ product }) {
   const { add } = useCart()
@@ -21,7 +21,7 @@ function MiniProduct({ product }) {
       <Link to={`/product/${product.slug}`} className="grid size-14 shrink-0 place-items-center rounded-lg bg-slate-50 p-1"><img src={product.image} alt="" className="max-h-full object-contain" /></Link>
       <div className="min-w-0 flex-1">
         <Link to={`/product/${product.slug}`} className="line-clamp-2 text-xs font-medium text-slate-800 hover:text-brand-600">{product.name}</Link>
-        <p className="text-xs font-bold text-slate-900">{formatMoney(product.priceCents)} <span className="font-normal text-amber-500">★ {product.rating.stars}</span></p>
+        <p className="text-xs font-bold text-slate-900">{formatMoney(product.priceKobo)} <span className="font-normal text-amber-500">★ {product.rating.stars}</span></p>
       </div>
       <button onClick={() => { add(product.id); toast(`Added "${product.name}" to cart`) }} className="grid size-8 shrink-0 place-items-center rounded-full bg-accent-500 text-white hover:bg-accent-600" aria-label={`Add ${product.name} to cart`}><Plus className="size-4" /></button>
     </div>
@@ -77,7 +77,7 @@ export default function ChatWidget() {
     setInput('')
     setLoading(true)
     const firstName = user?.name.split(' ')[0]
-    const cart = items.map((i) => ({ name: i.product.name, quantity: i.quantity, priceCents: i.product.priceCents }))
+    const cart = items.map((i) => ({ name: i.product.name, quantity: i.quantity, priceKobo: i.product.priceKobo }))
     let reply
     if (!offline) {
       try {
@@ -146,7 +146,7 @@ export default function ChatWidget() {
           </div>
 
           <form onSubmit={(e) => { e.preventDefault(); send(input) }} className="flex items-center gap-2 border-t border-slate-200 bg-white p-3">
-            <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about products, shipping, returns…" maxLength={500} className="input rounded-full" aria-label="Message" />
+            <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about gadgets, delivery, payment…" maxLength={500} className="input rounded-full" aria-label="Message" />
             <button disabled={!input.trim() || loading} className="grid size-10 shrink-0 place-items-center rounded-full bg-accent-500 text-white hover:bg-accent-600 disabled:opacity-40" aria-label="Send"><Send className="size-4" /></button>
           </form>
         </div>

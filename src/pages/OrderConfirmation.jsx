@@ -20,16 +20,16 @@ export default function OrderConfirmation() {
           <p className="mt-2 text-brand-100">Order <span className="font-semibold">{order.id}</span> · Arriving {formatDate(order.delivery.estimatedDate, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
         </div>
         <div className="grid gap-6 p-6 sm:grid-cols-3">
-          <div><p className="mb-1 flex items-center gap-2 text-sm font-semibold text-slate-900"><MapPin className="size-4" /> Shipping to</p><p className="text-sm text-slate-600">{a.fullName}<br />{a.address}<br />{a.city}, {a.state} {a.zip}</p></div>
+          <div><p className="mb-1 flex items-center gap-2 text-sm font-semibold text-slate-900"><MapPin className="size-4" /> Shipping to</p><p className="text-sm text-slate-600">{a.fullName}<br />{a.address}{a.landmark && <><br />Near {a.landmark}</>}<br />{a.city}, {a.state}<br />{a.phone}</p></div>
           <div><p className="mb-1 flex items-center gap-2 text-sm font-semibold text-slate-900"><Package className="size-4" /> Delivery</p><p className="text-sm text-slate-600">{order.delivery.label} ({order.delivery.deliveryDays} {order.delivery.deliveryDays === 1 ? 'day' : 'days'})</p></div>
-          <div><p className="mb-1 flex items-center gap-2 text-sm font-semibold text-slate-900"><CreditCard className="size-4" /> Payment</p><p className="text-sm text-slate-600">Card ending {order.payment.last4}</p></div>
+          <div><p className="mb-1 flex items-center gap-2 text-sm font-semibold text-slate-900"><CreditCard className="size-4" /> Payment</p><p className="text-sm text-slate-600">{order.payment.label}</p></div>
         </div>
         <ul className="divide-y divide-slate-100 border-t border-slate-100 px-6">
           {order.items.map((i) => (
             <li key={i.productId} className="flex items-center gap-4 py-4">
               <img src={i.image} alt="" className="size-14 rounded-lg bg-slate-50 object-contain p-1" />
               <div className="flex-1"><p className="text-sm font-medium text-slate-900">{i.name}</p><p className="text-xs text-slate-500">Qty {i.quantity}</p></div>
-              <p className="text-sm font-semibold">{formatMoney(i.priceCents * i.quantity)}</p>
+              <p className="text-sm font-semibold">{formatMoney(i.priceKobo * i.quantity)}</p>
             </li>
           ))}
         </ul>

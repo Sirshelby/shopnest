@@ -8,13 +8,15 @@ const sorts = {
   featured: { label: 'Featured', fn: () => 0 },
   popular: { label: 'Most popular', fn: (a, b) => b.rating.count - a.rating.count },
   rating: { label: 'Top rated', fn: (a, b) => b.rating.stars - a.rating.stars || b.rating.count - a.rating.count },
-  'price-asc': { label: 'Price: low to high', fn: (a, b) => a.priceCents - b.priceCents },
-  'price-desc': { label: 'Price: high to low', fn: (a, b) => b.priceCents - a.priceCents },
+  'price-asc': { label: 'Price: low to high', fn: (a, b) => a.priceKobo - b.priceKobo },
+  'price-desc': { label: 'Price: high to low', fn: (a, b) => b.priceKobo - a.priceKobo },
 }
+const N = 100 // kobo per naira
 const priceRanges = [
-  { id: 'u25', label: 'Under $25', test: (c) => c < 2500 },
-  { id: '25-50', label: '$25 to $50', test: (c) => c >= 2500 && c < 5000 },
-  { id: 'o50', label: '$50 & above', test: (c) => c >= 5000 },
+  { id: 'u50k', label: 'Under ₦50,000', test: (k) => k < 50_000 * N },
+  { id: '50-200k', label: '₦50,000 to ₦200,000', test: (k) => k >= 50_000 * N && k < 200_000 * N },
+  { id: '200-500k', label: '₦200,000 to ₦500,000', test: (k) => k >= 200_000 * N && k < 500_000 * N },
+  { id: 'o500k', label: '₦500,000 & above', test: (k) => k >= 500_000 * N },
 ]
 
 export default function Shop() {
@@ -38,8 +40,8 @@ export default function Shop() {
     const terms = q.toLowerCase().split(/\s+/).filter(Boolean)
     return products
       .filter((p) => !category || p.category === category)
-      .filter((p) => !deals || p.compareAtPriceCents)
-      .filter((p) => !price || priceRanges.find((r) => r.id === price)?.test(p.priceCents))
+      .filter((p) => !deals || p.compareAtPriceKobo)
+      .filter((p) => !price || priceRanges.find((r) => r.id === price)?.test(p.priceKobo))
       .filter((p) => p.rating.stars >= minRating)
       .filter((p) => terms.every((t) => `${p.name} ${p.category} ${p.keywords.join(' ')}`.toLowerCase().includes(t)))
       .sort(sorts[sort]?.fn ?? sorts.featured.fn)

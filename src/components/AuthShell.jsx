@@ -6,7 +6,7 @@ export default function AuthShell({ title, subtitle, children }) {
       <div className="hidden rounded-3xl bg-gradient-to-br from-brand-900 to-brand-700 p-10 text-white lg:block">
         <p className="text-3xl font-extrabold leading-tight">Shop smarter with <span className="text-accent-400">ShopNest</span>.</p>
         <ul className="mt-8 space-y-5 text-brand-100">
-          <li className="flex gap-3"><Truck className="size-6 shrink-0 text-accent-400" /> Free standard shipping and easy 30-day returns.</li>
+          <li className="flex gap-3"><Truck className="size-6 shrink-0 text-accent-400" /> Fast delivery across all 36 states, plus 7-day free returns.</li>
           <li className="flex gap-3"><Sparkles className="size-6 shrink-0 text-accent-400" /> A personal AI shopping assistant, any time.</li>
           <li className="flex gap-3"><ShieldCheck className="size-6 shrink-0 text-accent-400" /> Track every order from checkout to doorstep.</li>
         </ul>

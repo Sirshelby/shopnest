@@ -6,6 +6,7 @@ import { useToast } from '../context/ToastContext'
 import QuantityStepper from '../components/QuantityStepper'
 import ProductCard from '../components/ProductCard'
 import { formatMoney } from '../lib/format'
+import { FREE_DELIVERY_THRESHOLD } from '../lib/shipping'
 import { products } from '../data/products'
 
 export default function Cart() {
@@ -48,13 +49,13 @@ export default function Cart() {
                 <div className="space-y-1">
                   <Link to={`/product/${item.product.slug}`} className="font-medium text-slate-900 hover:text-brand-600">{item.product.name}</Link>
                   <p className="text-xs text-emerald-600">In stock</p>
-                  <p className="text-xs text-slate-500">{formatMoney(item.product.priceCents)} each</p>
+                  <p className="text-xs text-slate-500">{formatMoney(item.product.priceKobo)} each</p>
                   <div className="flex items-center gap-4 pt-2">
                     <QuantityStepper value={item.quantity} onChange={(q) => update(item.productId, q)} />
                     <button onClick={() => onRemove(item)} className="flex items-center gap-1 text-sm text-slate-500 hover:text-red-600"><Trash2 className="size-4" /> Remove</button>
                   </div>
                 </div>
-                <p className="text-lg font-bold text-slate-900">{formatMoney(item.product.priceCents * item.quantity)}</p>
+                <p className="text-lg font-bold text-slate-900">{formatMoney(item.product.priceKobo * item.quantity)}</p>
               </div>
             </li>
           ))}
@@ -62,9 +63,16 @@ export default function Cart() {
 
         <aside className="lg:col-span-4">
           <div className="card sticky top-32 space-y-4 p-6">
-            <div className="flex items-center gap-2 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-700"><Truck className="size-4" /> Your order qualifies for FREE standard shipping.</div>
+            {subtotal >= FREE_DELIVERY_THRESHOLD ? (
+              <div className="flex items-center gap-2 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-700"><Truck className="size-4 shrink-0" /> Your order qualifies for FREE standard delivery.</div>
+            ) : (
+              <div className="rounded-xl bg-accent-50 p-3 text-sm text-accent-700">
+                <p className="flex items-center gap-2"><Truck className="size-4 shrink-0" /> Add {formatMoney(FREE_DELIVERY_THRESHOLD - subtotal)} more for FREE delivery.</p>
+                <div className="mt-2 h-1.5 rounded-full bg-accent-100"><div className="h-full rounded-full bg-accent-500" style={{ width: `${(subtotal / FREE_DELIVERY_THRESHOLD) * 100}%` }} /></div>
+              </div>
+            )}
             <div className="flex justify-between text-sm"><span className="text-slate-600">Subtotal ({count} items)</span><span className="font-semibold">{formatMoney(subtotal)}</span></div>
-            <div className="flex justify-between text-sm"><span className="text-slate-600">Shipping</span><span className="text-slate-500">Calculated at checkout</span></div>
+            <div className="flex justify-between text-sm"><span className="text-slate-600">Delivery</span><span className="text-slate-500">Calculated at checkout</span></div>
             <div className="flex justify-between border-t border-slate-200 pt-4 text-lg font-bold"><span>Estimated total</span><span>{formatMoney(subtotal)}</span></div>
             <button onClick={() => navigate('/checkout')} className="btn-primary w-full py-3 text-base"><Lock className="size-4" /> Proceed to checkout</button>
             {!user && <p className="text-center text-xs text-slate-500">You'll be asked to sign in before checkout. Your cart will be saved.</p>}
