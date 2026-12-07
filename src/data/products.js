@@ -13,8 +13,8 @@ export const products = [
       "stars": 4.5,
       "count": 842
     },
-    "priceKobo": 165000000,
-    "compareAtPriceKobo": 179500000,
+    "priceKobo": 129500000,
+    "compareAtPriceKobo": 145000000,
     "keywords": [
       "phone",
       "smartphone",
@@ -47,8 +47,8 @@ export const products = [
       "stars": 4.5,
       "count": 1210
     },
-    "priceKobo": 135000000,
-    "compareAtPriceKobo": null,
+    "priceKobo": 119000000,
+    "compareAtPriceKobo": 130000000,
     "keywords": [
       "phone",
       "smartphone",
@@ -80,8 +80,8 @@ export const products = [
       "stars": 4.5,
       "count": 2034
     },
-    "priceKobo": 58500000,
-    "compareAtPriceKobo": 64000000,
+    "priceKobo": 62500000,
+    "compareAtPriceKobo": 64600000,
     "keywords": [
       "phone",
       "smartphone",
@@ -113,7 +113,7 @@ export const products = [
       "stars": 4.5,
       "count": 356
     },
-    "priceKobo": 89000000,
+    "priceKobo": 68500000,
     "compareAtPriceKobo": null,
     "keywords": [
       "phone",
@@ -146,8 +146,8 @@ export const products = [
       "stars": 4.5,
       "count": 1688
     },
-    "priceKobo": 46500000,
-    "compareAtPriceKobo": 49900000,
+    "priceKobo": 45500000,
+    "compareAtPriceKobo": 49999900,
     "keywords": [
       "phone",
       "smartphone",
@@ -180,7 +180,7 @@ export const products = [
       "stars": 4.5,
       "count": 742
     },
-    "priceKobo": 52500000,
+    "priceKobo": 54500000,
     "compareAtPriceKobo": null,
     "keywords": [
       "phone",
@@ -214,8 +214,8 @@ export const products = [
       "stars": 4.0,
       "count": 3920
     },
-    "priceKobo": 18900000,
-    "compareAtPriceKobo": 20900000,
+    "priceKobo": 16500000,
+    "compareAtPriceKobo": 18500000,
     "keywords": [
       "phone",
       "smartphone",
@@ -248,8 +248,8 @@ export const products = [
       "stars": 4.5,
       "count": 1420
     },
-    "priceKobo": 39800000,
-    "compareAtPriceKobo": null,
+    "priceKobo": 31500000,
+    "compareAtPriceKobo": 34500000,
     "keywords": [
       "phone",
       "smartphone",
@@ -280,8 +280,8 @@ export const products = [
       "stars": 4.0,
       "count": 2650
     },
-    "priceKobo": 21500000,
-    "compareAtPriceKobo": 23500000,
+    "priceKobo": 19900000,
+    "compareAtPriceKobo": 21900000,
     "keywords": [
       "phone",
       "smartphone",
@@ -314,8 +314,8 @@ export const products = [
       "stars": 4.5,
       "count": 288
     },
-    "priceKobo": 115000000,
-    "compareAtPriceKobo": 125000000,
+    "priceKobo": 105000000,
+    "compareAtPriceKobo": 118000000,
     "keywords": [
       "tablet",
       "samsung",
@@ -347,8 +347,8 @@ export const products = [
       "stars": 5.0,
       "count": 512
     },
-    "priceKobo": 155000000,
-    "compareAtPriceKobo": 169000000,
+    "priceKobo": 158000000,
+    "compareAtPriceKobo": 175000000,
     "keywords": [
       "laptop",
       "apple",
@@ -380,7 +380,7 @@ export const products = [
       "stars": 4.5,
       "count": 176
     },
-    "priceKobo": 215000000,
+    "priceKobo": 185000000,
     "compareAtPriceKobo": null,
     "keywords": [
       "laptop",
@@ -413,8 +413,8 @@ export const products = [
       "stars": 4.5,
       "count": 233
     },
-    "priceKobo": 145000000,
-    "compareAtPriceKobo": 159000000,
+    "priceKobo": 175000000,
+    "compareAtPriceKobo": 195000000,
     "keywords": [
       "laptop",
       "lenovo",
@@ -446,8 +446,8 @@ export const products = [
       "stars": 4.0,
       "count": 1185
     },
-    "priceKobo": 68500000,
-    "compareAtPriceKobo": 73500000,
+    "priceKobo": 89500000,
+    "compareAtPriceKobo": 97500000,
     "keywords": [
       "laptop",
       "hp",
@@ -479,7 +479,7 @@ export const products = [
       "stars": 5.0,
       "count": 942
     },
-    "priceKobo": 11500000,
+    "priceKobo": 16500000,
     "compareAtPriceKobo": null,
     "keywords": [
       "mouse",
@@ -511,8 +511,8 @@ export const products = [
       "stars": 4.5,
       "count": 618
     },
-    "priceKobo": 13500000,
-    "compareAtPriceKobo": 14900000,
+    "priceKobo": 17500000,
+    "compareAtPriceKobo": 19500000,
     "keywords": [
       "keyboard",
       "logitech",
@@ -543,8 +543,8 @@ export const products = [
       "stars": 5.0,
       "count": 498
     },
-    "priceKobo": 24500000,
-    "compareAtPriceKobo": 27500000,
+    "priceKobo": 26500000,
+    "compareAtPriceKobo": 29500000,
     "keywords": [
       "ssd",
       "samsung",
@@ -576,7 +576,7 @@ export const products = [
       "stars": 4.5,
       "count": 3120
     },
-    "priceKobo": 1250000,
+    "priceKobo": 1450000,
     "compareAtPriceKobo": null,
     "keywords": [
       "flash drive",
@@ -607,8 +607,8 @@ export const products = [
       "stars": 4.5,
       "count": 1388
     },
-    "priceKobo": 28500000,
-    "compareAtPriceKobo": 32500000,
+    "priceKobo": 27500000,
+    "compareAtPriceKobo": 32000000,
     "keywords": [
       "headphones",
       "sony",
@@ -640,7 +640,7 @@ export const products = [
       "stars": 4.5,
       "count": 652
     },
-    "priceKobo": 31500000,
+    "priceKobo": 33000000,
     "compareAtPriceKobo": null,
     "keywords": [
       "headphones",
@@ -672,8 +672,8 @@ export const products = [
       "stars": 5.0,
       "count": 2210
     },
-    "priceKobo": 36500000,
-    "compareAtPriceKobo": 39500000,
+    "priceKobo": 42000000,
+    "compareAtPriceKobo": 46500000,
     "keywords": [
       "earbuds",
       "apple",
@@ -705,7 +705,7 @@ export const products = [
       "stars": 4.5,
       "count": 945
     },
-    "priceKobo": 17500000,
+    "priceKobo": 18500000,
     "compareAtPriceKobo": null,
     "keywords": [
       "earbuds",
@@ -737,8 +737,8 @@ export const products = [
       "stars": 4.5,
       "count": 3480
     },
-    "priceKobo": 8900000,
-    "compareAtPriceKobo": 9900000,
+    "priceKobo": 9500000,
+    "compareAtPriceKobo": 11000000,
     "keywords": [
       "speaker",
       "jbl",
@@ -770,7 +770,7 @@ export const products = [
       "stars": 4.0,
       "count": 5210
     },
-    "priceKobo": 3200000,
+    "priceKobo": 3500000,
     "compareAtPriceKobo": null,
     "keywords": [
       "speaker",
@@ -803,7 +803,7 @@ export const products = [
       "stars": 4.5,
       "count": 734
     },
-    "priceKobo": 52500000,
+    "priceKobo": 59500000,
     "compareAtPriceKobo": null,
     "keywords": [
       "smartwatch",
@@ -836,8 +836,8 @@ export const products = [
       "stars": 4.5,
       "count": 512
     },
-    "priceKobo": 36500000,
-    "compareAtPriceKobo": 39900000,
+    "priceKobo": 42000000,
+    "compareAtPriceKobo": 46500000,
     "keywords": [
       "smartwatch",
       "samsung",
@@ -868,8 +868,8 @@ export const products = [
       "stars": 4.5,
       "count": 4120
     },
-    "priceKobo": 3800000,
-    "compareAtPriceKobo": 4500000,
+    "priceKobo": 4200000,
+    "compareAtPriceKobo": 4900000,
     "keywords": [
       "fitness",
       "tracker",
@@ -901,7 +901,7 @@ export const products = [
       "stars": 4.5,
       "count": 214
     },
-    "priceKobo": 98500000,
+    "priceKobo": 95000000,
     "compareAtPriceKobo": null,
     "keywords": [
       "vr",
@@ -934,8 +934,8 @@ export const products = [
       "stars": 5.0,
       "count": 1288
     },
-    "priceKobo": 98500000,
-    "compareAtPriceKobo": 105000000,
+    "priceKobo": 89500000,
+    "compareAtPriceKobo": 95000000,
     "keywords": [
       "console",
       "playstation",
@@ -967,7 +967,7 @@ export const products = [
       "stars": 4.5,
       "count": 1544
     },
-    "priceKobo": 9500000,
+    "priceKobo": 11500000,
     "compareAtPriceKobo": null,
     "keywords": [
       "controller",
@@ -999,7 +999,7 @@ export const products = [
       "stars": 4.5,
       "count": 512
     },
-    "priceKobo": 93500000,
+    "priceKobo": 105000000,
     "compareAtPriceKobo": null,
     "keywords": [
       "console",
@@ -1032,8 +1032,8 @@ export const products = [
       "stars": 5.0,
       "count": 868
     },
-    "priceKobo": 48500000,
-    "compareAtPriceKobo": 52500000,
+    "priceKobo": 54500000,
+    "compareAtPriceKobo": 59500000,
     "keywords": [
       "console",
       "nintendo",
@@ -1065,7 +1065,7 @@ export const products = [
       "stars": 4.5,
       "count": 196
     },
-    "priceKobo": 84500000,
+    "priceKobo": 95000000,
     "compareAtPriceKobo": null,
     "keywords": [
       "handheld",
@@ -1098,8 +1098,8 @@ export const products = [
       "stars": 5.0,
       "count": 302
     },
-    "priceKobo": 165000000,
-    "compareAtPriceKobo": 185000000,
+    "priceKobo": 185000000,
+    "compareAtPriceKobo": 210000000,
     "keywords": [
       "tv",
       "television",
@@ -1132,7 +1132,7 @@ export const products = [
       "stars": 4.5,
       "count": 1102
     },
-    "priceKobo": 6500000,
+    "priceKobo": 7500000,
     "compareAtPriceKobo": null,
     "keywords": [
       "router",
@@ -1165,8 +1165,8 @@ export const products = [
       "stars": 4.5,
       "count": 648
     },
-    "priceKobo": 7500000,
-    "compareAtPriceKobo": 8500000,
+    "priceKobo": 8500000,
+    "compareAtPriceKobo": 9500000,
     "keywords": [
       "smart speaker",
       "alexa",
@@ -1198,8 +1198,8 @@ export const products = [
       "stars": 5.0,
       "count": 233
     },
-    "priceKobo": 115000000,
-    "compareAtPriceKobo": 125000000,
+    "priceKobo": 135000000,
+    "compareAtPriceKobo": 145000000,
     "keywords": [
       "camera",
       "canon",
@@ -1231,7 +1231,7 @@ export const products = [
       "stars": 4.5,
       "count": 512
     },
-    "priceKobo": 38500000,
+    "priceKobo": 42000000,
     "compareAtPriceKobo": null,
     "keywords": [
       "action camera",
@@ -1264,8 +1264,8 @@ export const products = [
       "stars": 5.0,
       "count": 167
     },
-    "priceKobo": 125000000,
-    "compareAtPriceKobo": 135000000,
+    "priceKobo": 165000000,
+    "compareAtPriceKobo": 178000000,
     "keywords": [
       "drone",
       "dji",
@@ -1297,7 +1297,7 @@ export const products = [
       "stars": 4.5,
       "count": 1033
     },
-    "priceKobo": 9500000,
+    "priceKobo": 11500000,
     "compareAtPriceKobo": null,
     "keywords": [
       "webcam",
@@ -1330,8 +1330,8 @@ export const products = [
       "stars": 4.5,
       "count": 6210
     },
-    "priceKobo": 2450000,
-    "compareAtPriceKobo": 2800000,
+    "priceKobo": 1850000,
+    "compareAtPriceKobo": 2590000,
     "keywords": [
       "power bank",
       "oraimo",
@@ -1363,7 +1363,7 @@ export const products = [
       "stars": 4.5,
       "count": 2480
     },
-    "priceKobo": 1850000,
+    "priceKobo": 2200000,
     "compareAtPriceKobo": null,
     "keywords": [
       "power bank",
@@ -1394,8 +1394,8 @@ export const products = [
       "stars": 4.5,
       "count": 1544
     },
-    "priceKobo": 2950000,
-    "compareAtPriceKobo": 3400000,
+    "priceKobo": 3800000,
+    "compareAtPriceKobo": 4500000,
     "keywords": [
       "charger",
       "anker",
