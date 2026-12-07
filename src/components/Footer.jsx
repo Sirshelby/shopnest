@@ -29,7 +29,7 @@ export default function Footer() {
           <div><p className="mb-3 font-semibold text-white">Account</p><ul className="space-y-2 text-sm"><li><Link className="hover:text-white" to="/login">Sign in</Link></li><li><Link className="hover:text-white" to="/signup">Create account</Link></li><li><Link className="hover:text-white" to="/orders">Order history</Link></li></ul></div>
           <div><p className="mb-3 font-semibold text-white">Newsletter</p><p className="mb-3 text-sm">Get 10% off your first order with code <span className="font-semibold text-accent-400">WELCOME10</span>.</p></div>
         </div>
-        <div className="border-t border-white/10 py-5 text-center text-xs">© {new Date().getFullYear()} ShopNest. A demo store built with React & Tailwind CSS.</div>
+        <div className="border-t border-white/10 py-5 text-center text-xs">© {new Date().getFullYear()} ShopNest. A demo store built with React & Tailwind CSS. <Link className="underline hover:text-white" to="/credits">Photo credits</Link></div>
       </div>
     </footer>
   )
