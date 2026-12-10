@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Sparkles, Smartphone, Laptop, Headphones, Watch, Gamepad2, Tv, Camera, BatteryCharging, BadgePercent } from 'lucide-react'
-import { products, categories } from '../data/products'
+import { ArrowRight, Sparkles, Smartphone, Tablet, Laptop, Headphones, BadgePercent } from 'lucide-react'
+import { useProducts } from '../context/ProductsContext'
+import { useCatalogGate } from '../components/CatalogStatus'
 import ProductCard from '../components/ProductCard'
 
-const icons = { 'Phones & Tablets': Smartphone, 'Laptops & Computers': Laptop, Audio: Headphones, Wearables: Watch, Gaming: Gamepad2, 'TV & Home': Tv, Cameras: Camera, 'Power & Accessories': BatteryCharging }
-const pick = (slug) => products.find((p) => p.slug.startsWith(slug))
+const icons = { Phones: Smartphone, Tablets: Tablet, Laptops: Laptop, Accessories: Headphones }
 
 function Section({ title, link, children }) {
   return (
@@ -19,9 +19,15 @@ function Section({ title, link, children }) {
 }
 
 export default function Home() {
-  const deals = products.filter((p) => p.compareAtPriceKobo).slice(0, 4)
-  const bestsellers = [...products].sort((a, b) => b.rating.count - a.rating.count).slice(0, 8)
-  const heroItems = [pick('samsung-galaxy-s24-ultra-256gb'), pick('sony-wh-1000xm3-noise-cancelling-headphones'), pick('apple-watch-gps-45mm')]
+  const { products, categories } = useProducts()
+  const gate = useCatalogGate()
+  const deals = [...products].filter((p) => p.compareAtPriceKobo).sort((a, b) => b.compareAtPriceKobo / b.priceKobo - a.compareAtPriceKobo / a.priceKobo).slice(0, 4)
+  const maxOff = deals.length ? Math.round((1 - deals[0].priceKobo / deals[0].compareAtPriceKobo) * 100) : 0
+  const bestsellers = [...products].sort((a, b) => b.rating.stars - a.rating.stars).slice(0, 8)
+  // Hero: the best-rated in-stock product from three different categories
+  const heroItems = ['Phones', 'Laptops', 'Accessories']
+    .map((c) => products.filter((p) => p.category === c && p.stock > 0).sort((a, b) => b.rating.stars - a.rating.stars)[0])
+    .filter(Boolean)
 
   return (
     <>
@@ -51,7 +57,7 @@ export default function Home() {
 
       {/* Categories */}
       <Section title="Shop by category">
-        <div className="grid grid-cols-4 gap-3 lg:grid-cols-8">
+        <div className="grid grid-cols-4 gap-3 sm:grid-cols-4">
           {categories.map((c) => {
             const Icon = icons[c] ?? Smartphone
             return (
@@ -64,12 +70,13 @@ export default function Home() {
         </div>
       </Section>
 
+      {gate ?? (<>
       {/* Deals banner */}
       <Section title="Today's deals" link="/shop?deals=1">
         <div className="grid gap-4 lg:grid-cols-5">
           <div className="flex flex-col justify-between rounded-2xl bg-gradient-to-br from-accent-600 to-accent-700 p-6 text-white lg:col-span-1">
             <BadgePercent className="size-10" />
-            <div><p className="text-2xl font-extrabold leading-tight">Up to 29% off</p><p className="mt-1 text-sm text-white">Limited-time prices on top gadgets.</p></div>
+            <div><p className="text-2xl font-extrabold leading-tight">{maxOff ? `Up to ${maxOff}% off` : 'Great deals'}</p><p className="mt-1 text-sm text-white">Limited-time prices on top gadgets.</p></div>
             <Link to="/shop?deals=1" className="btn mt-4 bg-white text-accent-700 hover:bg-accent-50">Shop deals</Link>
           </div>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:col-span-4">
@@ -78,11 +85,12 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section title="Bestsellers" link="/shop?sort=popular">
+      <Section title="Top rated" link="/shop?sort=rating">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {bestsellers.map((p) => <ProductCard key={p.id} product={p} />)}
         </div>
       </Section>
+      </>)}
 
       {/* Promo */}
       <section className="container-page mt-14">

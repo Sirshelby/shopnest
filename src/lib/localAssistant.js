@@ -1,6 +1,5 @@
 // Offline fallback for the shopping assistant, used when the AI server isn't configured or reachable.
 // It understands a handful of common intents and does keyword + naira budget product search.
-import { products } from '../data/products'
 import { formatMoney } from './format'
 
 const tag = (p) => `[[product:${p.slug}]]`
@@ -53,7 +52,7 @@ function parseBudget(t) {
   return n * 100
 }
 
-function search(text) {
+function search(text, products) {
   const t = text.toLowerCase()
   const maxKobo = parseBudget(t)
   const words = t.split(/[^a-z0-9]+/).filter((w) => w.length > 1)
@@ -80,7 +79,7 @@ function search(text) {
   return scored.slice(0, 4).map((x) => x.p)
 }
 
-export function localReply(text, { cart = [], userName } = {}) {
+export function localReply(text, { cart = [], userName, products = [] } = {}) {
   const t = text.toLowerCase()
   if (/^(hi|hello|hey|yo|good (morning|afternoon|evening))\b/.test(t))
     return `Hi${userName ? ` ${userName}` : ''}! I'm Nova, your gadget assistant. Tell me what you need and your budget (like "phone under 250k") and I'll find options.`
@@ -100,7 +99,7 @@ export function localReply(text, { cart = [], userName } = {}) {
     const deals = products.filter((p) => p.compareAtPriceKobo).slice(0, 4)
     return `Here are some of today's best deals:\n${deals.map(tag).join('\n')}`
   }
-  const found = search(text)
+  const found = search(text, products)
   if (found.length) return `Here ${found.length === 1 ? 'is a pick' : 'are some picks'} you might like:\n${found.map(tag).join('\n')}`
   return "I couldn't find a match for that. Try describing the gadget and budget (like \"laptop under 900k\" or \"earbuds for the gym\"), or browse by category from the menu."
 }

@@ -1,14 +1,14 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { products } from '../data/products'
+import { useProducts } from './ProductsContext'
 import { loadCart, saveCart } from '../lib/db'
 import { useAuth } from './AuthContext'
 
 const CartContext = createContext(null)
-const byId = Object.fromEntries(products.map((p) => [p.id, p]))
 
 export function CartProvider({ children }) {
   const { user } = useAuth()
   const userId = user?.id ?? null
+  const { byId } = useProducts()
   const [cart, setCart] = useState(() => loadCart(userId)) // [{ productId, quantity }]
   const prevUser = useRef(userId)
 
@@ -48,10 +48,9 @@ export function CartProvider({ children }) {
       remove: (productId) => setCart((c) => c.filter((i) => i.productId !== productId)),
       clear: () => setCart([]),
     }
-  }, [cart])
+  }, [cart, byId])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
 
 export const useCart = () => useContext(CartContext)
-export const getProduct = (id) => byId[id]

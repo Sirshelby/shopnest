@@ -2,7 +2,7 @@
 
 A full e-commerce storefront built with **React 19**, **Tailwind CSS v4**, **React Router** and **Vite**, with an **AI shopping assistant** powered by Claude. It started from the [SuperSimpleDev ecommerce project](https://github.com/SuperSimpleDev/ecommerce-project) as a reference and was redesigned with a modern, store-style layout.
 
-The catalog is real-brand electronics and gadgets (Samsung, Apple, Tecno, Infinix, Sony, JBL, Oraimo and more) priced in naira. Prices are demo prices. Product photos load from Wikimedia Commons (credited on the /credits page); if a photo cannot load, the store falls back to a local illustration in `public/images/products/`.
+Products come live from the [DummyJSON REST API](https://dummyjson.com/docs/products): the store loads the `smartphones`, `tablets`, `laptops` and `mobile-accessories` categories (see `src/lib/dummyjson.js`), converts US dollar prices to naira at a fixed demo rate of ₦1,500 per $1, and caches the result for an hour. The chatbot server reads the same API, so Nova recommends exactly what's on the shelf.
 
 ## Features
 
@@ -54,7 +54,8 @@ This is a front-end demo, so accounts, carts and orders are stored in the browse
 server/chat.js           Chatbot logic (shared)
 server/index.js          Express server for local dev / Node hosting
 netlify/functions/       Netlify Functions for /api/chat and /api/health
-src/data/products.js     Product catalog
+src/lib/dummyjson.js     Fetches products from the DummyJSON API and maps them to the store format
+src/context/ProductsContext.jsx  Loads the catalog once and shares it with every page
 src/lib/                 db (mock backend), shipping/totals, formatting, offline assistant
 src/context/             Auth, Cart and Toast providers
 src/components/          Header, Footer, ProductCard, ChatWidget, ...

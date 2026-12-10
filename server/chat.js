@@ -1,7 +1,7 @@
 // Shared AI shopping assistant logic, used by the Express server (local / Node hosting)
 // and by the Netlify Functions in netlify/functions/.
 import Anthropic from '@anthropic-ai/sdk'
-import { products } from '../src/data/products.js'
+import { fetchCatalog } from '../src/lib/dummyjson.js'
 
 export const MODEL = process.env.CHAT_MODEL || 'claude-opus-5-5'
 export const hasCredentials = () =>
@@ -11,12 +11,12 @@ let client
 const getClient = () => (client ??= new Anthropic()) // reads ANTHROPIC_API_KEY
 
 const money = (kobo) => `₦${Math.round(kobo / 100).toLocaleString('en-NG')}`
-const catalog = products
+const describe = (products) => products
   .map((p) => `- slug: ${p.slug} | ${p.name} | ${p.category} | ${money(p.priceKobo)}${p.compareAtPriceKobo ? ` (was ${money(p.compareAtPriceKobo)})` : ''} | ${p.rating.stars}★ (${p.rating.count} reviews) | tags: ${p.keywords.join(', ')}`)
   .join('\n')
 
-// Stable system prompt (cached): store policies + the full catalog.
-const SYSTEM = `You are Nova, the friendly AI shopping assistant for ShopNest, a Nigerian online electronics and gadgets store.
+// Stable system prompt (cached): store policies + the full catalog from the DummyJSON API.
+const buildSystem = (catalog) => `You are Nova, the friendly AI shopping assistant for ShopNest, a Nigerian online electronics and gadgets store.
 Help shoppers find phones, laptops and gadgets, compare options, recommend within their naira budget, and answer questions about delivery, payment, warranty and returns.
 
 Rules:
@@ -36,6 +36,19 @@ Store policies:
 
 Catalog:
 ${catalog}`
+
+// Fetch the catalog from DummyJSON at most once an hour per server instance.
+let cached = { at: 0, system: null }
+async function getSystem() {
+  if (cached.system && Date.now() - cached.at < 60 * 60 * 1000) return cached.system
+  try {
+    cached = { at: Date.now(), system: buildSystem(describe(await fetchCatalog())) }
+  } catch (err) {
+    console.error('Could not load catalog from DummyJSON', err.message)
+    if (!cached.system) throw err
+  }
+  return cached.system
+}
 
 export const health = () => ({ ok: true, ai: hasCredentials(), model: MODEL })
 
@@ -60,6 +73,7 @@ export async function handleChat(payload) {
   ].filter(Boolean).join('\n')
 
   try {
+    const SYSTEM = await getSystem()
     const response = await getClient().beta.messages.create({
       model: MODEL,
       max_tokens: 4000,

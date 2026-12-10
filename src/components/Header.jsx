@@ -4,7 +4,7 @@ import { Search, ShoppingCart, User, Package, LogOut, Menu, X, ChevronDown } fro
 import Logo from './Logo'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
-import { categories } from '../data/products'
+import { categories } from '../lib/dummyjson'
 
 function SearchBar({ onDone }) {
   const [params] = useSearchParams()

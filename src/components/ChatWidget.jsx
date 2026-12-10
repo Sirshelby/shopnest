@@ -1,17 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { MessageCircle, X, Send, Sparkles, Plus, RotateCcw } from 'lucide-react'
-import { products } from '../data/products'
+import { useProducts } from '../context/ProductsContext'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 import { localReply } from '../lib/localAssistant'
 import { formatMoney } from '../lib/format'
 
-const bySlug = Object.fromEntries(products.map((p) => [p.slug, p]))
 const STORAGE_KEY = 'sn_chat'
 const greeting = { role: 'assistant', content: "Hi! I'm Nova, your ShopNest shopping assistant. What can I help you find today?" }
-const suggestions = ['Phones under ₦250,000', 'Best laptop for a student', 'Power bank for NEPA outages', 'Do you deliver to Abuja?']
+const suggestions = ['Phones under ₦250,000', 'Best laptop for a student', 'Wireless earbuds', 'Do you deliver to Abuja?']
 
 function MiniProduct({ product }) {
   const { add } = useCart()
@@ -30,6 +29,7 @@ function MiniProduct({ product }) {
 
 // Render assistant text, turning [[product:slug]] tags into product cards.
 function MessageBody({ content }) {
+  const { bySlug } = useProducts()
   const parts = content.split(/(\[\[product:[a-z0-9-]+\]\])/g)
   const text = []
   const cards = []
@@ -56,6 +56,7 @@ export default function ChatWidget() {
   const [loading, setLoading] = useState(false)
   const [offline, setOffline] = useState(false)
   const { items } = useCart()
+  const { products } = useProducts()
   const { user } = useAuth()
   const { pathname } = useLocation()
   const listRef = useRef(null)
@@ -96,7 +97,7 @@ export default function ChatWidget() {
     }
     if (!reply) {
       await new Promise((r) => setTimeout(r, 400))
-      reply = localReply(text, { cart, userName: firstName })
+      reply = localReply(text, { cart, userName: firstName, products })
     }
     setMessages((m) => [...m, { role: 'assistant', content: reply }])
     setLoading(false)

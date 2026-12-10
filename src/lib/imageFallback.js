@@ -1,5 +1,5 @@
-// Product photos are hotlinked from Wikimedia Commons. If one fails to load
-// (offline, blocked, file renamed), swap in the local illustration instead.
+// Product photos load from the DummyJSON CDN. If one fails (offline, blocked, removed),
+// show a neutral placeholder instead of a broken image icon.
 export function installImageFallback() {
   window.addEventListener(
     'error',
@@ -7,8 +7,7 @@ export function installImageFallback() {
       const img = e.target
       if (!(img instanceof HTMLImageElement) || img.dataset.fellBack) return
       img.dataset.fellBack = '1'
-      const slug = img.src.match(/#shopnest=([a-z0-9-]+)/)?.[1]
-      img.src = slug ? `/images/products/${slug}.svg` : '/images/placeholder.svg'
+      img.src = '/images/placeholder.svg'
     },
     true,
   )

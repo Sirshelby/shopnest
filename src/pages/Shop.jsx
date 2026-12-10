@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { SlidersHorizontal, X, SearchX } from 'lucide-react'
-import { products, categories } from '../data/products'
+import { useProducts } from '../context/ProductsContext'
+import { useCatalogGate } from '../components/CatalogStatus'
 import ProductCard from '../components/ProductCard'
 
 const sorts = {
   featured: { label: 'Featured', fn: () => 0 },
-  popular: { label: 'Most popular', fn: (a, b) => b.rating.count - a.rating.count },
   rating: { label: 'Top rated', fn: (a, b) => b.rating.stars - a.rating.stars || b.rating.count - a.rating.count },
   'price-asc': { label: 'Price: low to high', fn: (a, b) => a.priceKobo - b.priceKobo },
   'price-desc': { label: 'Price: high to low', fn: (a, b) => b.priceKobo - a.priceKobo },
@@ -29,6 +29,8 @@ export default function Shop() {
   const price = params.get('price')
   const minRating = Number(params.get('rating') ?? 0)
   const deals = params.get('deals') === '1'
+  const { products, categories } = useProducts()
+  const gate = useCatalogGate()
 
   const set = (key, value) => {
     const next = new URLSearchParams(params)
@@ -46,7 +48,7 @@ export default function Shop() {
       .filter((p) => p.rating.stars >= minRating)
       .filter((p) => terms.every((t) => `${p.name} ${p.category} ${p.keywords.join(' ')}`.toLowerCase().includes(t)))
       .sort(sorts[sort]?.fn ?? sorts.featured.fn)
-  }, [q, category, deals, price, minRating, sort])
+  }, [products, q, category, deals, price, minRating, sort])
 
   const activeChips = [
     q && { key: 'q', label: `"${q}"` },
@@ -93,6 +95,7 @@ export default function Shop() {
     </div>
   )
 
+  if (gate) return gate
   return (
     <div className="container-page py-8">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">

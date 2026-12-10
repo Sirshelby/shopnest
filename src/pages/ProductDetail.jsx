@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ChevronRight, Truck, RotateCcw, ShieldCheck, Check, Heart } from 'lucide-react'
-import { products } from '../data/products'
+import { useProducts } from '../context/ProductsContext'
+import { useCatalogGate } from '../components/CatalogStatus'
 import { useCart } from '../context/CartContext'
 import { useToast } from '../context/ToastContext'
 import Rating from '../components/Rating'
@@ -14,15 +15,21 @@ import { FREE_DELIVERY_THRESHOLD } from '../lib/shipping'
 
 export default function ProductDetail() {
   const { slug } = useParams()
-  const product = products.find((p) => p.slug === slug)
+  const { products, bySlug } = useProducts()
+  const gate = useCatalogGate()
+  const product = bySlug[slug]
   const [qty, setQty] = useState(1)
+  const [shown, setShown] = useState(0)
   const { add } = useCart()
   const toast = useToast()
   const navigate = useNavigate()
+  if (gate) return gate
   if (!product) return <NotFound />
 
   const related = products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4)
   const lowStock = product.stock <= 5
+  const soldOut = product.stock <= 0
+  const photo = product.images?.[shown] ?? product.image
   const onAdd = () => { add(product.id, qty); toast(`Added ${qty} × "${product.name}" to cart`) }
   const onBuy = () => { add(product.id, qty); navigate('/cart') }
 
@@ -35,15 +42,26 @@ export default function ProductDetail() {
       </nav>
 
       <div className="grid gap-8 lg:grid-cols-12">
-        <div className="card relative grid aspect-square place-items-center p-10 lg:col-span-6">
-          <img src={product.image} alt={product.name} className="max-h-full w-full object-contain" />
+        <div className="lg:col-span-6">
+        <div className="card relative grid aspect-square place-items-center p-10">
+          <img src={photo} alt={product.name} className="max-h-full w-full object-contain" />
           <button className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-white text-slate-500 shadow ring-1 ring-slate-200 hover:text-red-500" aria-label="Save to wishlist"><Heart className="size-5" /></button>
+        </div>
+        {product.images?.length > 1 && (
+          <div className="mt-3 flex gap-3">
+            {product.images.map((src, i) => (
+              <button key={src} onClick={() => setShown(i)} aria-label={`Show photo ${i + 1}`} className={`grid size-20 place-items-center rounded-xl bg-white p-1.5 ring-2 ${i === shown ? 'ring-accent-500' : 'ring-slate-200 hover:ring-slate-300'}`}>
+                <img src={src} alt="" className="max-h-full object-contain" />
+              </button>
+            ))}
+          </div>
+        )}
         </div>
 
         <div className="lg:col-span-6">
           <p className="text-sm font-semibold uppercase tracking-wide text-brand-600">{product.category}</p>
           <h1 className="mt-2 text-2xl font-bold leading-snug text-slate-900 sm:text-3xl">{product.name}</h1>
-          <div className="mt-3 flex items-center gap-3"><Rating stars={product.rating.stars} size="lg" /><span className="text-sm text-slate-500">{product.rating.stars} · {product.rating.count.toLocaleString()} ratings</span></div>
+          <div className="mt-3 flex items-center gap-3"><Rating stars={product.rating.stars} size="lg" /><span className="text-sm text-slate-500">{product.rating.stars} · {product.rating.count} reviews</span></div>
           {product.bestseller && <span className="mt-3 inline-block rounded-md bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-800">#1 Bestseller in {product.category}</span>}
 
           <div className="mt-6 border-t border-slate-200 pt-6"><Price product={product} large /><p className="mt-1 text-xs text-slate-500">VAT included. Pay with card or on delivery.</p></div>
@@ -53,12 +71,12 @@ export default function ProductDetail() {
           </ul>
 
           <div className="card mt-6 space-y-4 p-5">
-            <p className={`text-sm font-semibold ${lowStock ? 'text-red-600' : 'text-emerald-600'}`}>{lowStock ? `Only ${product.stock} left in stock, order soon` : 'In stock'}</p>
+            <p className={`text-sm font-semibold ${lowStock ? 'text-red-600' : 'text-emerald-600'}`}>{soldOut ? 'Out of stock' : lowStock ? `Only ${product.stock} left in stock, order soon` : 'In stock'}</p>
             <p className="flex items-start gap-2 text-sm text-slate-600"><Truck className="mt-0.5 size-4 shrink-0 text-brand-600" /><span>{product.priceKobo >= FREE_DELIVERY_THRESHOLD ? 'FREE delivery' : 'Delivery'} by <span className="font-semibold text-slate-900">{formatDate(addDays(new Date(), 5), { weekday: 'long', month: 'long', day: 'numeric' })}</span> anywhere in Nigeria. Next-day in Lagos & Abuja.</span></p>
             <div className="flex flex-wrap items-center gap-3">
-              <QuantityStepper value={qty} onChange={setQty} max={Math.min(10, product.stock)} />
-              <button onClick={onAdd} className="btn-primary flex-1 py-3">Add to cart</button>
-              <button onClick={onBuy} className="btn-dark flex-1 py-3">Buy now</button>
+              <QuantityStepper value={qty} onChange={setQty} max={Math.max(1, Math.min(10, product.stock))} />
+              <button onClick={onAdd} disabled={soldOut} className="btn-primary flex-1 py-3">Add to cart</button>
+              <button onClick={onBuy} disabled={soldOut} className="btn-dark flex-1 py-3">Buy now</button>
             </div>
             <div className="grid grid-cols-2 gap-3 border-t border-slate-100 pt-4 text-xs text-slate-600">
               <span className="flex items-center gap-2"><RotateCcw className="size-4 text-slate-400" /> 7-day free returns</span>
@@ -67,6 +85,21 @@ export default function ProductDetail() {
           </div>
         </div>
       </div>
+
+      {product.reviews?.length > 0 && (
+        <section className="mt-16">
+          <h2 className="mb-5 text-xl font-bold text-slate-900">Customer reviews</h2>
+          <div className="grid gap-4 md:grid-cols-3">
+            {product.reviews.map((r, i) => (
+              <div key={i} className="card p-5">
+                <Rating stars={r.rating} />
+                <p className="mt-3 text-sm text-slate-700">"{r.comment}"</p>
+                <p className="mt-3 text-xs font-semibold text-slate-500">{r.name} · {formatDate(r.date)}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="mt-16">

@@ -7,13 +7,17 @@ import QuantityStepper from '../components/QuantityStepper'
 import ProductCard from '../components/ProductCard'
 import { formatMoney } from '../lib/format'
 import { FREE_DELIVERY_THRESHOLD } from '../lib/shipping'
-import { products } from '../data/products'
+import { useProducts } from '../context/ProductsContext'
+import { useCatalogGate } from '../components/CatalogStatus'
 
 export default function Cart() {
   const { items, count, subtotal, update, remove } = useCart()
   const { user } = useAuth()
   const toast = useToast()
   const navigate = useNavigate()
+  const { products } = useProducts()
+  const gate = useCatalogGate()
+  if (gate) return gate
 
   if (items.length === 0)
     return (
@@ -27,7 +31,7 @@ export default function Cart() {
         </div>
         <section className="mt-14">
           <h2 className="mb-5 text-xl font-bold text-slate-900">Popular right now</h2>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">{[...products].sort((a, b) => b.rating.count - a.rating.count).slice(0, 4).map((p) => <ProductCard key={p.id} product={p} />)}</div>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">{[...products].sort((a, b) => b.rating.stars - a.rating.stars).slice(0, 4).map((p) => <ProductCard key={p.id} product={p} />)}</div>
         </section>
       </div>
     )

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { Lock, CreditCard, Tag, Loader2, Banknote } from 'lucide-react'
 import { useCart } from '../context/CartContext'
+import { useCatalogGate } from '../components/CatalogStatus'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 import { deliveryOptions, deliveryPrice, calcTotals, PROMO_CODES, NIGERIAN_STATES, FREE_DELIVERY_THRESHOLD } from '../lib/shipping'
@@ -19,6 +20,7 @@ function Step({ n, title, children }) {
 
 export default function Checkout() {
   const { items, count, clear } = useCart()
+  const gate = useCatalogGate()
   const { user } = useAuth()
   const toast = useToast()
   const navigate = useNavigate()
@@ -30,6 +32,7 @@ export default function Checkout() {
   const [payMethod, setPayMethod] = useState('card') // card | pod (pay on delivery)
   const [form, setForm] = useState({ fullName: user.name, address: '', city: '', state: '', phone: '', landmark: '', cardName: user.name, cardNumber: '', expiry: '', cvc: '' })
 
+  if (gate) return gate
   if (items.length === 0 && !placing) return <Navigate to="/cart" replace />
   const totals = calcTotals(items, delivery, promo)
   const option = deliveryOptions.find((o) => o.id === delivery)
