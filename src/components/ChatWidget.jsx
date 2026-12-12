@@ -9,7 +9,7 @@ import { localReply } from '../lib/localAssistant'
 import { formatMoney } from '../lib/format'
 
 const STORAGE_KEY = 'sn_chat'
-const greeting = { role: 'assistant', content: "Hi! I'm Nova, your ShopNest shopping assistant. What can I help you find today?" }
+const greeting = { role: 'assistant', content: "Hi! I'm Nova, your TheShopNest shopping assistant. What can I help you find today?" }
 const suggestions = ['Phones under ₦250,000', 'Best laptop for a student', 'Wireless earbuds', 'Do you deliver to Abuja?']
 
 function MiniProduct({ product }) {

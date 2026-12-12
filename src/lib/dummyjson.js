@@ -3,7 +3,7 @@
 
 export const API_BASE = 'https://dummyjson.com'
 
-// ShopNest only sells electronics, so we load just these DummyJSON categories.
+// TheShopNest only sells electronics, so we load just these DummyJSON categories.
 export const CATEGORY_MAP = {
   smartphones: 'Phones',
   tablets: 'Tablets',

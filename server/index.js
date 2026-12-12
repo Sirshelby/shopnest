@@ -1,4 +1,4 @@
-// ShopNest Node server: runs the chatbot API locally and can serve the built site.
+// TheShopNest Node server: runs the chatbot API locally and can serve the built site.
 // On Netlify the same API runs as functions (see netlify/functions/).
 import 'dotenv/config'
 import express from 'express'
@@ -23,5 +23,5 @@ app.get(/^(?!\/api).*/, (_req, res) => res.sendFile(path.join(dist, 'index.html'
 
 const port = process.env.PORT || 3001
 app.listen(port, () =>
-  console.log(`ShopNest server on http://localhost:${port} (AI ${hasCredentials() ? `on, ${MODEL}` : 'off: set ANTHROPIC_API_KEY to enable'})`),
+  console.log(`TheShopNest server on http://localhost:${port} (AI ${hasCredentials() ? `on, ${MODEL}` : 'off: set ANTHROPIC_API_KEY to enable'})`),
 )

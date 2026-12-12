@@ -34,7 +34,7 @@ export default function Signup() {
     setLoading(true)
     try {
       const u = await signUp(form)
-      toast(`Welcome to ShopNest, ${u.name.split(' ')[0]}! Use WELCOME10 for 10% off.`)
+      toast(`Welcome to TheShopNest, ${u.name.split(' ')[0]}! Use WELCOME10 for 10% off.`)
       navigate(from, { replace: true })
     } catch (err) { setError(err.message); setLoading(false) }
   }

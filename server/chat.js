@@ -16,7 +16,7 @@ const describe = (products) => products
   .join('\n')
 
 // Stable system prompt (cached): store policies + the full catalog from the DummyJSON API.
-const buildSystem = (catalog) => `You are Nova, the friendly AI shopping assistant for ShopNest, a Nigerian online electronics and gadgets store.
+const buildSystem = (catalog) => `You are Nova, the friendly AI shopping assistant for TheShopNest, a Nigerian online electronics and gadgets store.
 Help shoppers find phones, laptops and gadgets, compare options, recommend within their naira budget, and answer questions about delivery, payment, warranty and returns.
 
 Rules:

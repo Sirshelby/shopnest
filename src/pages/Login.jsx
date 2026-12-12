@@ -41,7 +41,7 @@ export default function Login() {
         </div>
         <button disabled={loading} className="btn-primary w-full py-3">{loading && <Loader2 className="size-4 animate-spin" />} Sign in</button>
       </form>
-      <p className="mt-6 text-center text-sm text-slate-500">New to ShopNest? <Link to="/signup" state={{ from }} className="font-semibold text-brand-600 hover:underline">Create an account</Link></p>
+      <p className="mt-6 text-center text-sm text-slate-500">New to TheShopNest? <Link to="/signup" state={{ from }} className="font-semibold text-brand-600 hover:underline">Create an account</Link></p>
     </AuthShell>
   )
 }

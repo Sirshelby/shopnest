@@ -1,4 +1,4 @@
-# ShopNest: React + Tailwind e-commerce store
+# TheShopNest: React + Tailwind e-commerce store
 
 A full e-commerce storefront built with **React 19**, **Tailwind CSS v4**, **React Router** and **Vite**, with an **AI shopping assistant** powered by Claude. It started from the [SuperSimpleDev ecommerce project](https://github.com/SuperSimpleDev/ecommerce-project) as a reference and was redesigned with a modern, store-style layout.
 
