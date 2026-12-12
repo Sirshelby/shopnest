@@ -1,0 +1,14 @@
+# Render Blueprint: one Node web service serves the site and the chatbot API.
+services:
+  - type: web
+    name: shopnest
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ANTHROPIC_API_KEY
+        sync: false
