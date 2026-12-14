@@ -129,7 +129,6 @@ export default function Checkout() {
             </div>
             {payMethod === 'card' ? (
               <>
-                <div className="mb-4 flex items-center gap-2 rounded-xl bg-brand-50 p-3 text-xs text-brand-800"><CreditCard className="size-4" /> Demo store: no real payment is taken. Use any 16-digit test number like 5061 0000 0000 0000.</div>
                 <div className="grid gap-4 sm:grid-cols-6">
                   <div className="sm:col-span-6"><label className="label">Name on card</label><input className="input" autoComplete="cc-name" {...field('cardName')} />{err('cardName')}</div>
                   <div className="sm:col-span-6"><label className="label">Card number</label><input className="input" inputMode="numeric" autoComplete="cc-number" placeholder="0000 0000 0000 0000" value={form.cardNumber} onChange={(e) => setForm((f) => ({ ...f, cardNumber: formatCard(e.target.value) }))} />{err('cardNumber')}</div>
