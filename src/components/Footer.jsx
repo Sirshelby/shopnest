@@ -13,7 +13,7 @@ export default function Footer() {
   return (
     <footer className="mt-20">
       <div className="border-y border-slate-200 bg-white">
-        <div className="container-page grid grid-cols-2 gap-6 py-8 lg:grid-cols-4">
+        <div className="container-page grid gap-5 py-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {perks.map(({ icon: Icon, title, text }) => (
             <div key={title} className="flex items-center gap-3">
               <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-50 text-accent-600"><Icon className="size-5" /></span>

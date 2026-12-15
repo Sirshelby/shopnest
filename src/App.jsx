@@ -27,7 +27,7 @@ export default function App() {
     <div className="flex min-h-screen flex-col">
       <ScrollToTop />
       <Header />
-      <main className="flex-1">
+      <main className="flex-1 pb-20 sm:pb-0">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/shop" element={<Shop />} />

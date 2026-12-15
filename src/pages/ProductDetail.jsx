@@ -73,10 +73,10 @@ export default function ProductDetail() {
           <div className="card mt-6 space-y-4 p-5">
             <p className={`text-sm font-semibold ${lowStock ? 'text-red-600' : 'text-emerald-600'}`}>{soldOut ? 'Out of stock' : lowStock ? `Only ${product.stock} left in stock, order soon` : 'In stock'}</p>
             <p className="flex items-start gap-2 text-sm text-slate-600"><Truck className="mt-0.5 size-4 shrink-0 text-brand-600" /><span>{product.priceKobo >= FREE_DELIVERY_THRESHOLD ? 'FREE delivery' : 'Delivery'} by <span className="font-semibold text-slate-900">{formatDate(addDays(new Date(), 5), { weekday: 'long', month: 'long', day: 'numeric' })}</span> anywhere in Nigeria. Next-day in Lagos & Abuja.</span></p>
-            <div className="flex flex-wrap items-center gap-3">
-              <QuantityStepper value={qty} onChange={setQty} max={Math.max(1, Math.min(10, product.stock))} />
-              <button onClick={onAdd} disabled={soldOut} className="btn-primary flex-1 py-3">Add to cart</button>
-              <button onClick={onBuy} disabled={soldOut} className="btn-dark flex-1 py-3">Buy now</button>
+            <div className="grid grid-cols-2 items-center gap-3 sm:flex">
+              <div className="col-span-2 sm:col-span-1"><QuantityStepper value={qty} onChange={setQty} max={Math.max(1, Math.min(10, product.stock))} /></div>
+              <button onClick={onAdd} disabled={soldOut} className="btn-primary flex-1 whitespace-nowrap py-3">Add to cart</button>
+              <button onClick={onBuy} disabled={soldOut} className="btn-dark flex-1 whitespace-nowrap py-3">Buy now</button>
             </div>
             <div className="grid grid-cols-2 gap-3 border-t border-slate-100 pt-4 text-xs text-slate-600">
               <span className="flex items-center gap-2"><RotateCcw className="size-4 text-slate-400" /> 7-day free returns</span>

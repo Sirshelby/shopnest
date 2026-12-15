@@ -107,11 +107,11 @@ export default function ChatWidget() {
     <>
       <button
         onClick={() => setOpen((o) => !o)}
-        className={`fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-brand-900 py-3 pl-4 pr-5 text-sm font-semibold text-white shadow-2xl ring-4 ring-white transition hover:bg-brand-800 ${open ? 'max-sm:hidden' : ''}`}
+        className={`fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full bg-brand-900 p-3.5 sm:bottom-5 sm:right-5 sm:py-3 sm:pl-4 sm:pr-5 text-sm font-semibold text-white shadow-2xl ring-4 ring-white transition hover:bg-brand-800 ${open ? 'max-sm:hidden' : ''}`}
         aria-label={open ? 'Close shopping assistant' : 'Open shopping assistant'}
       >
         {open ? <X className="size-5" /> : <Sparkles className="size-5 text-accent-400" />}
-        <span>{open ? 'Close' : 'Ask Nova'}</span>
+        <span className="max-sm:sr-only">{open ? 'Close' : 'Ask Nova'}</span>
       </button>
 
       {open && (

@@ -53,4 +53,4 @@
 
 /* Links without their own text colour take the colour of the section they sit in,
    even if something outside the app styles <a> tags. */
-#root a:not([class^="text-"]):not([class*=" text-"]):not(:hover) { color: inherit; }
+#root a:not([class^="text-"]):not([class*=" text-"]):not([class*="btn"]):not(:hover) { color: inherit; }

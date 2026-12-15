@@ -52,13 +52,13 @@ export default function Orders() {
                   <OrderProgress step={status.step} />
                   <ul className="mt-6 divide-y divide-slate-100">
                     {o.items.map((i) => (
-                      <li key={i.productId} className="flex flex-wrap items-center gap-4 py-4">
-                        <Link to={`/product/${i.slug}`} className="grid size-20 place-items-center rounded-xl bg-slate-50 p-2"><img src={i.image} alt="" className="max-h-full object-contain" /></Link>
+                      <li key={i.productId} className="grid grid-cols-[4rem_1fr] items-center gap-x-4 gap-y-3 py-4 sm:flex">
+                        <Link to={`/product/${i.slug}`} className="grid size-16 place-items-center rounded-xl bg-slate-50 p-2 sm:size-20"><img src={i.image} alt="" className="max-h-full object-contain" /></Link>
                         <div className="min-w-0 flex-1">
                           <Link to={`/product/${i.slug}`} className="font-medium text-slate-900 hover:text-brand-600">{i.name}</Link>
                           <p className="text-sm text-slate-500">Qty {i.quantity} · {formatMoney(i.priceKobo ?? 0)} each</p>
                         </div>
-                        <button onClick={() => buyAgain(i)} className="btn-outline py-2"><RotateCcw className="size-4" /> Buy it again</button>
+                        <button onClick={() => buyAgain(i)} className="btn-outline col-span-2 py-2 sm:col-span-1"><RotateCcw className="size-4" /> Buy it again</button>
                       </li>
                     ))}
                   </ul>

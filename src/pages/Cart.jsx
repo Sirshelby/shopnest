@@ -66,7 +66,7 @@ export default function Cart() {
         </ul>
 
         <aside className="lg:col-span-4">
-          <div className="card sticky top-32 space-y-4 p-6">
+          <div className="card sticky top-32 space-y-4 p-5 sm:p-6">
             {subtotal >= FREE_DELIVERY_THRESHOLD ? (
               <div className="flex items-center gap-2 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-700"><Truck className="size-4 shrink-0" /> Your order qualifies for FREE standard delivery.</div>
             ) : (
@@ -76,7 +76,7 @@ export default function Cart() {
               </div>
             )}
             <div className="flex justify-between text-sm"><span className="text-slate-600">Subtotal ({count} items)</span><span className="font-semibold">{formatMoney(subtotal)}</span></div>
-            <div className="flex justify-between text-sm"><span className="text-slate-600">Delivery</span><span className="text-slate-500">Calculated at checkout</span></div>
+            <div className="flex justify-between text-sm"><span className="text-slate-600">Delivery</span><span className="text-right text-slate-500">Calculated at checkout</span></div>
             <div className="flex justify-between border-t border-slate-200 pt-4 text-lg font-bold"><span>Estimated total</span><span>{formatMoney(subtotal)}</span></div>
             <button onClick={() => navigate('/checkout')} className="btn-primary w-full py-3 text-base"><Lock className="size-4" /> Proceed to checkout</button>
             {!user && <p className="text-center text-xs text-slate-500">You'll be asked to sign in before checkout. Your cart will be saved.</p>}

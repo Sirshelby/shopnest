@@ -11,7 +11,7 @@ import { addDays, formatDate, formatMoney } from '../lib/format'
 
 function Step({ n, title, children }) {
   return (
-    <section className="card p-6">
+    <section className="card p-5 sm:p-6">
       <h2 className="mb-5 flex items-center gap-3 text-lg font-bold text-slate-900"><span className="grid size-7 place-items-center rounded-full bg-brand-900 text-sm text-white">{n}</span>{title}</h2>
       {children}
     </section>
@@ -143,7 +143,7 @@ export default function Checkout() {
         </div>
 
         <aside className="lg:col-span-4">
-          <div className="card sticky top-32 p-6">
+          <div className="card sticky top-32 p-5 sm:p-6">
             <h2 className="text-lg font-bold text-slate-900">Order summary</h2>
             <ul className="mt-4 max-h-64 space-y-3 overflow-y-auto pr-1">
               {items.map((i) => (
