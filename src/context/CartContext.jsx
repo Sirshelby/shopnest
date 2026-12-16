@@ -32,7 +32,7 @@ export function CartProvider({ children }) {
   useEffect(() => { saveCart(userId, cart) }, [userId, cart])
 
   const value = useMemo(() => {
-    const items = cart.filter((i) => byId[i.productId]).map((i) => ({ ...i, product: byId[i.productId] }))
+    const items = cart.filter((i) => byId[i.productId] && !byId[i.productId].hidden).map((i) => ({ ...i, product: byId[i.productId] }))
     return {
       items,
       count: items.reduce((s, i) => s + i.quantity, 0),

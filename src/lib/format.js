@@ -11,8 +11,22 @@ export const addDays = (date, days) => {
   return d
 }
 
-// Derive a realistic status from the time since the order was placed.
+export const ORDER_STATUSES = ['Processing', 'Shipped', 'Out for delivery', 'Delivered', 'Cancelled']
+const TONES = {
+  Processing: 'bg-amber-100 text-amber-800',
+  Shipped: 'bg-brand-100 text-brand-800',
+  'Out for delivery': 'bg-brand-100 text-brand-800',
+  Delivered: 'bg-emerald-100 text-emerald-800',
+  Cancelled: 'bg-red-100 text-red-700',
+}
+
+// Staff set the status from the admin dashboard. Until they do, estimate it from the
+// time since the order was placed.
 export function orderStatus(order) {
+  if (order.statusByStaff && TONES[order.status]) {
+    const step = order.status === 'Cancelled' ? -1 : ORDER_STATUSES.indexOf(order.status)
+    return { label: order.status, step, tone: TONES[order.status], updatedAt: order.statusSetAt }
+  }
   const placed = new Date(order.placedAt).getTime()
   const eta = new Date(order.delivery.estimatedDate).getTime()
   const now = Date.now()

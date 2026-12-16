@@ -46,7 +46,10 @@ export default function Orders() {
                 </header>
                 <div className="p-6">
                   <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-                    <p className="font-semibold text-slate-900">{status.step === 3 ? 'Delivered' : 'Arriving'} {formatDate(o.delivery.estimatedDate, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
+                    <div>
+                      <p className="font-semibold text-slate-900">{status.step < 0 ? 'Cancelled' : `${status.step === 3 ? 'Delivered' : 'Arriving'} ${formatDate(o.delivery.estimatedDate, { weekday: 'long', month: 'long', day: 'numeric' })}`}</p>
+                      {status.updatedAt && <p className="text-xs text-slate-500">Updated by TheShopNest {formatDate(status.updatedAt, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</p>}
+                    </div>
                     <span className={`rounded-full px-3 py-1 text-xs font-semibold ${status.tone}`}>{status.label}</span>
                   </div>
                   <OrderProgress step={status.step} />

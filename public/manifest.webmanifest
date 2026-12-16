@@ -1,0 +1,22 @@
+{
+  "name": "TheShopNest",
+  "short_name": "ShopNest",
+  "description": "Genuine phones, laptops and gadgets in naira, delivered across Nigeria.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#0a1433",
+  "categories": ["shopping"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Today's deals", "url": "/shop?deals=1" },
+    { "name": "Your orders", "url": "/orders" },
+    { "name": "Wishlist", "url": "/wishlist" }
+  ]
+}

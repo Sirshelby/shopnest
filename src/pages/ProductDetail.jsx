@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ChevronRight, Truck, RotateCcw, ShieldCheck, Check, Heart } from 'lucide-react'
+import { ChevronRight, Truck, RotateCcw, ShieldCheck, Check, Heart, Scale, BadgeCheck } from 'lucide-react'
+import { useShopper } from '../context/ShopperContext'
+import ReviewForm from '../components/ReviewForm'
 import { useProducts } from '../context/ProductsContext'
 import { useCatalogGate } from '../components/CatalogStatus'
 import { useCart } from '../context/CartContext'
@@ -10,7 +12,7 @@ import Price from '../components/Price'
 import QuantityStepper from '../components/QuantityStepper'
 import ProductCard from '../components/ProductCard'
 import NotFound from './NotFound'
-import { addDays, formatDate, formatMoney } from '../lib/format'
+import { addDays, formatDate } from '../lib/format'
 import { FREE_DELIVERY_THRESHOLD } from '../lib/shipping'
 
 export default function ProductDetail() {
@@ -23,6 +25,10 @@ export default function ProductDetail() {
   const { add } = useCart()
   const toast = useToast()
   const navigate = useNavigate()
+  const { inWishlist, toggleWishlist, inCompare, toggleCompare, compare, addRecent } = useShopper()
+  const productId = product?.id
+  useEffect(() => { if (productId) addRecent(productId) }, [productId, addRecent])
+  useEffect(() => { setShown(0); setQty(1) }, [productId])
   if (gate) return gate
   if (!product) return <NotFound />
 
@@ -32,6 +38,10 @@ export default function ProductDetail() {
   const photo = product.images?.[shown] ?? product.image
   const onAdd = () => { add(product.id, qty); toast(`Added ${qty} × "${product.name}" to cart`) }
   const onBuy = () => { add(product.id, qty); navigate('/cart') }
+  const saved = inWishlist(product.id)
+  const comparing = inCompare(product.id)
+  const onSave = () => toast(toggleWishlist(product.id) ? 'Saved to your wishlist' : 'Removed from your wishlist')
+  const onCompare = () => toast(toggleCompare(product.id) ? 'Added to compare' : 'Removed from compare')
 
   return (
     <div className="container-page py-6">
@@ -45,7 +55,7 @@ export default function ProductDetail() {
         <div className="lg:col-span-6">
         <div className="card relative grid aspect-square place-items-center p-10">
           <img src={photo} alt={product.name} className="max-h-full w-full object-contain" />
-          <button className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-white text-slate-500 shadow ring-1 ring-slate-200 hover:text-red-500" aria-label="Save to wishlist"><Heart className="size-5" /></button>
+          <button onClick={onSave} aria-pressed={saved} className={`absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-white shadow ring-1 ring-slate-200 ${saved ? 'text-red-500' : 'text-slate-500 hover:text-red-500'}`} aria-label={saved ? 'Remove from wishlist' : 'Save to wishlist'}><Heart className={`size-5 ${saved ? 'fill-current' : ''}`} /></button>
         </div>
         {product.images?.length > 1 && (
           <div className="mt-3 flex gap-3">
@@ -78,6 +88,11 @@ export default function ProductDetail() {
               <button onClick={onAdd} disabled={soldOut} className="btn-primary flex-1 whitespace-nowrap py-3">Add to cart</button>
               <button onClick={onBuy} disabled={soldOut} className="btn-dark flex-1 whitespace-nowrap py-3">Buy now</button>
             </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+              <button onClick={onSave} className={`flex items-center gap-1.5 font-medium ${saved ? 'text-red-600' : 'text-slate-600 hover:text-red-600'}`}><Heart className={`size-4 ${saved ? 'fill-current' : ''}`} /> {saved ? 'Saved' : 'Save for later'}</button>
+              <button onClick={onCompare} className={`flex items-center gap-1.5 font-medium ${comparing ? 'text-brand-700' : 'text-slate-600 hover:text-brand-700'}`}><Scale className="size-4" /> {comparing ? 'In compare list' : 'Compare'}</button>
+              {compare.length > 1 && <Link to="/compare" className="font-semibold text-brand-600 hover:underline">View comparison ({compare.length})</Link>}
+            </div>
             <div className="grid grid-cols-2 gap-3 border-t border-slate-100 pt-4 text-xs text-slate-600">
               <span className="flex items-center gap-2"><RotateCcw className="size-4 text-slate-400" /> 7-day free returns</span>
               <span className="flex items-center gap-2"><ShieldCheck className="size-4 text-slate-400" /> 1-year warranty</span>
@@ -86,20 +101,22 @@ export default function ProductDetail() {
         </div>
       </div>
 
-      {product.reviews?.length > 0 && (
-        <section className="mt-16">
-          <h2 className="mb-5 text-xl font-bold text-slate-900">Customer reviews</h2>
-          <div className="grid gap-4 md:grid-cols-3">
-            {product.reviews.map((r, i) => (
+      <section className="mt-16">
+        <h2 className="mb-5 text-xl font-bold text-slate-900">Customer reviews {product.reviews?.length > 0 && <span className="text-base font-medium text-slate-400">({product.reviews.length})</span>}</h2>
+        <div className="grid gap-6 lg:grid-cols-3">
+          <div className="lg:order-2"><ReviewForm product={product} /></div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-2">
+            {product.reviews?.map((r, i) => (
               <div key={i} className="card p-5">
                 <Rating stars={r.rating} />
                 <p className="mt-3 text-sm text-slate-700">"{r.comment}"</p>
-                <p className="mt-3 text-xs font-semibold text-slate-500">{r.name} · {formatDate(r.date)}</p>
+                <p className="mt-3 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-500">{r.name} · {formatDate(r.date)}{r.verified && <span className="flex items-center gap-1 text-emerald-700"><BadgeCheck className="size-3.5" /> Verified buyer</span>}</p>
               </div>
             ))}
+            {!product.reviews?.length && <p className="text-sm text-slate-500">No reviews yet.</p>}
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       {related.length > 0 && (
         <section className="mt-16">

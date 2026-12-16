@@ -3,6 +3,7 @@ import { ArrowRight, Sparkles, Smartphone, Tablet, Laptop, Headphones, BadgePerc
 import { useProducts } from '../context/ProductsContext'
 import { useCatalogGate } from '../components/CatalogStatus'
 import ProductCard from '../components/ProductCard'
+import { useShopper } from '../context/ShopperContext'
 
 const icons = { Phones: Smartphone, Tablets: Tablet, Laptops: Laptop, Accessories: Headphones }
 
@@ -20,6 +21,7 @@ function Section({ title, link, children }) {
 
 export default function Home() {
   const { products, categories } = useProducts()
+  const { recent } = useShopper()
   const gate = useCatalogGate()
   const deals = [...products].filter((p) => p.compareAtPriceKobo).sort((a, b) => b.compareAtPriceKobo / b.priceKobo - a.compareAtPriceKobo / a.priceKobo).slice(0, 4)
   const maxOff = deals.length ? Math.round((1 - deals[0].priceKobo / deals[0].compareAtPriceKobo) * 100) : 0
@@ -90,6 +92,14 @@ export default function Home() {
           {bestsellers.map((p) => <ProductCard key={p.id} product={p} />)}
         </div>
       </Section>
+
+      {recent.length > 0 && (
+        <Section title="Recently viewed">
+          <div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+            {recent.slice(0, 8).map((p) => <div key={p.id} className="w-40 shrink-0 snap-start sm:w-52"><ProductCard product={p} /></div>)}
+          </div>
+        </Section>
+      )}
       </>)}
 
       {/* Promo */}

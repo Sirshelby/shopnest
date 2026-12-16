@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { Lock, CreditCard, Tag, Loader2, Banknote } from 'lucide-react'
+import { Lock, CreditCard, Tag, Loader2, Banknote, ShieldCheck } from 'lucide-react'
 import { useCart } from '../context/CartContext'
 import { useCatalogGate } from '../components/CatalogStatus'
 import { useAuth } from '../context/AuthContext'
@@ -30,6 +30,10 @@ export default function Checkout() {
   const [placing, setPlacing] = useState(false)
   const [errors, setErrors] = useState({})
   const [payMethod, setPayMethod] = useState('card') // card | pod (pay on delivery)
+  const [paystack, setPaystack] = useState(false) // online payments switched on by the server
+  useEffect(() => {
+    fetch('/api/config').then((r) => r.json()).then((c) => setPaystack(!!c.paystack)).catch(() => {})
+  }, [])
   const [form, setForm] = useState({ fullName: user.name, address: '', city: '', state: '', phone: '', landmark: '', cardName: user.name, cardNumber: '', expiry: '', cvc: '' })
 
   if (gate) return gate
@@ -49,7 +53,7 @@ export default function Checkout() {
     for (const k of ['fullName', 'address', 'city', 'state', 'phone']) if (!form[k].trim()) e[k] = 'Required'
     const phone = form.phone.replace(/[\s-]/g, '')
     if (phone && !/^(\+?234|0)[789][01]\d{8}$/.test(phone)) e.phone = 'Enter a valid Nigerian number, e.g. 0803 123 4567'
-    if (payMethod === 'card') {
+    if (payMethod === 'card' && !paystack) {
       if (!form.cardName.trim()) e.cardName = 'Required'
       if (form.cardNumber.replace(/\s/g, '').length < 16) e.cardNumber = 'Enter a valid card number'
       if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(form.expiry)) e.expiry = 'Use MM/YY'
@@ -59,20 +63,57 @@ export default function Checkout() {
     return Object.keys(e).length === 0
   }
 
-  const submit = async (ev) => {
-    ev.preventDefault()
-    if (!validate()) { toast('Please fix the highlighted fields', 'error'); return }
-    setPlacing(true)
+  const finish = async (payment) => {
     const order = await placeOrder(user.id, {
       items: items.map((i) => ({ productId: i.productId, name: i.product.name, image: i.product.image, slug: i.product.slug, priceKobo: i.product.priceKobo, quantity: i.quantity })),
       delivery: { ...option, priceKobo: totals.shipping, estimatedDate: addDays(new Date(), option.deliveryDays).toISOString() },
       shippingAddress: { fullName: form.fullName, address: form.address, landmark: form.landmark, city: form.city, state: form.state, phone: form.phone },
-      payment: payMethod === 'card' ? { method: 'card', label: `Card ending ${form.cardNumber.replace(/\s/g, '').slice(-4)}` } : { method: 'pod', label: 'Pay on delivery (cash, transfer or POS)' },
+      payment,
       promo: promo?.code ?? null,
       totals,
     })
     clear()
     navigate(`/order/${order.id}`, { replace: true })
+  }
+
+  // Paystack: the server starts the transaction, the shopper pays in Paystack's window
+  // (card, bank transfer or USSD), then the server confirms it with Paystack.
+  const payOnline = async () => {
+    const res = await fetch('/api/paystack/init', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: user.email, amountKobo: totals.total, metadata: { customer: form.fullName, phone: form.phone, items: count } }),
+    })
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok) throw new Error(data.error ?? 'Could not start the payment.')
+    const { default: PaystackPop } = await import('@paystack/inline-js')
+    new PaystackPop().resumeTransaction(data.accessCode, {
+      onSuccess: async ({ reference }) => {
+        try {
+          const v = await fetch(`/api/paystack/verify/${encodeURIComponent(reference)}`).then((r) => r.json())
+          if (!v.paid || v.amountKobo !== totals.total) throw new Error('We could not confirm your payment. If you were charged, contact us with reference ' + reference)
+          await finish({ method: 'paystack', reference, label: `Paid online with Paystack${v.channel ? ` (${v.channel.replace('_', ' ')})` : ''}` })
+        } catch (e) {
+          toast(e.message, 'error')
+          setPlacing(false)
+        }
+      },
+      onCancel: () => { toast('Payment cancelled. Your cart is still saved.', 'error'); setPlacing(false) },
+      onError: ({ message }) => { toast(message || 'Payment could not load', 'error'); setPlacing(false) },
+    })
+  }
+
+  const submit = async (ev) => {
+    ev.preventDefault()
+    if (!validate()) { toast('Please fix the highlighted fields', 'error'); return }
+    setPlacing(true)
+    try {
+      if (payMethod === 'card' && paystack) return await payOnline()
+      await finish(payMethod === 'card' ? { method: 'card', label: `Card ending ${form.cardNumber.replace(/\s/g, '').slice(-4)}` } : { method: 'pod', label: 'Pay on delivery (cash, transfer or POS)' })
+    } catch (e) {
+      toast(e.message || 'Something went wrong', 'error')
+      setPlacing(false)
+    }
   }
 
   const formatCard = (v) => v.replace(/\D/g, '').slice(0, 19).replace(/(.{4})/g, '$1 ').trim()
@@ -119,7 +160,7 @@ export default function Checkout() {
 
           <Step n={3} title="Payment">
             <div className="mb-5 grid gap-3 sm:grid-cols-2">
-              {[{ id: 'card', icon: CreditCard, title: 'Pay with card', text: 'Verve, Mastercard or Visa' }, { id: 'pod', icon: Banknote, title: 'Pay on delivery', text: 'Cash, transfer or POS when it arrives' }].map(({ id, icon: Icon, title, text }) => (
+              {[paystack ? { id: 'card', icon: CreditCard, title: 'Pay online', text: 'Card, bank transfer or USSD' } : { id: 'card', icon: CreditCard, title: 'Pay with card', text: 'Verve, Mastercard or Visa' }, { id: 'pod', icon: Banknote, title: 'Pay on delivery', text: 'Cash, transfer or POS when it arrives' }].map(({ id, icon: Icon, title, text }) => (
                 <label key={id} className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 p-4 transition ${payMethod === id ? 'border-accent-500 bg-accent-50' : 'border-slate-200 hover:border-slate-300'}`}>
                   <input type="radio" name="pay" className="sr-only" checked={payMethod === id} onChange={() => setPayMethod(id)} />
                   <Icon className="size-6 shrink-0 text-brand-700" />
@@ -127,7 +168,9 @@ export default function Checkout() {
                 </label>
               ))}
             </div>
-            {payMethod === 'card' ? (
+            {payMethod === 'card' && paystack ? (
+              <p className="flex items-start gap-2 rounded-xl bg-brand-50 p-4 text-sm text-brand-800"><ShieldCheck className="mt-0.5 size-4 shrink-0" /> When you tap Pay, a secure Paystack window opens. Pay {formatMoney(totals.total)} by card, bank transfer or USSD, and your order is placed as soon as the payment is confirmed.</p>
+            ) : payMethod === 'card' ? (
               <>
                 <div className="grid gap-4 sm:grid-cols-6">
                   <div className="sm:col-span-6"><label className="label">Name on card</label><input className="input" autoComplete="cc-name" {...field('cardName')} />{err('cardName')}</div>
@@ -165,7 +208,7 @@ export default function Checkout() {
               <div className="flex justify-between border-t border-slate-200 pt-3 text-lg font-bold text-slate-900"><dt>Order total</dt><dd>{formatMoney(totals.total)}</dd></div>
               <p className="text-right text-xs text-slate-500">Includes VAT (7.5%) of {formatMoney(totals.vat)}</p>
             </dl>
-            <button disabled={placing} className="btn-primary mt-6 w-full py-3 text-base">{placing ? <><Loader2 className="size-4 animate-spin" /> Placing order…</> : <>{payMethod === 'card' ? 'Pay' : 'Place order'} · {formatMoney(totals.total)}</>}</button>
+            <button disabled={placing} className="btn-primary mt-6 w-full py-3 text-base">{placing ? <><Loader2 className="size-4 animate-spin" /> {payMethod === 'card' && paystack ? 'Waiting for payment…' : 'Placing order…'}</> : <>{payMethod === 'card' ? 'Pay' : 'Place order'} · {formatMoney(totals.total)}</>}</button>
             <p className="mt-3 text-center text-xs text-slate-500">By placing your order you agree to our terms. <Link to="/cart" className="text-brand-600 hover:underline">Edit cart</Link></p>
           </div>
         </aside>

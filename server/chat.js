@@ -2,6 +2,7 @@
 // and by the Netlify Functions in netlify/functions/.
 import Anthropic from '@anthropic-ai/sdk'
 import { fetchCatalog } from '../src/lib/dummyjson.js'
+import { getRate } from './rate.js'
 
 export const MODEL = process.env.CHAT_MODEL || 'claude-opus-5-5'
 export const hasCredentials = () =>
@@ -25,24 +26,28 @@ Rules:
 - When you recommend a product, include its tag on its own line exactly like: [[product:SLUG]]. The website turns each tag into a product card with an Add to cart button. Recommend at most 4 products per reply.
 - Keep replies short and scannable (2-5 sentences, or a short list). Use plain text with simple "-" bullets; no headings or tables.
 - If asked about something unrelated to shopping, gently steer back to how you can help them shop.
-- You can't place orders, change orders or see payment details. Point shoppers to the Cart, Checkout or "Your orders" page instead.
+- When a shopper asks to compare products, give a short side-by-side summary (price, rating, key differences, who each suits), then add one tag on its own line exactly like: [[compare:SLUG1,SLUG2]] (2 or 3 slugs). The website turns it into a "See full comparison" button.
+- You can see the signed-in shopper's recent orders and the products they recently viewed in the shopper context. Use them to answer "where is my order?" (give the status and expected delivery date) and to make personal suggestions. If they are not signed in, ask them to sign in to track orders.
+- You can't place, change or cancel orders or see payment details. Point shoppers to the Cart, Checkout or "Your orders" page instead.
 
 Store policies:
 - Delivery to all 36 states and the FCT. Standard (about 5 days) ₦3,500, free on orders from ₦150,000; Express (about 2 days) ₦7,500; Next-day (Lagos & Abuja only) ₦10,000.
 - Returns: free returns within 7 days of delivery if the item is faulty or unused in its box. All gadgets have a 1-year warranty.
 - Prices already include 7.5% VAT.
 - Promo: new customers can use WELCOME10 for 10% off.
-- Payment: Verve, Mastercard or Visa cards, or pay on delivery (cash, bank transfer or POS).
+- Payment: card, bank transfer or USSD online through Paystack (when available), or pay on delivery (cash, bank transfer or POS).
+- Shoppers can save items to a wishlist (heart button), compare up to 3 products, and review products they have bought.
 
 Catalog:
 ${catalog}`
 
 // Fetch the catalog from DummyJSON at most once an hour per server instance.
-let cached = { at: 0, system: null }
+let cached = { at: 0, system: null, rate: null }
 async function getSystem() {
-  if (cached.system && Date.now() - cached.at < 60 * 60 * 1000) return cached.system
+  const { rate } = await getRate()
+  if (cached.system && cached.rate === rate && Date.now() - cached.at < 60 * 60 * 1000) return cached.system
   try {
-    cached = { at: Date.now(), system: buildSystem(describe(await fetchCatalog())) }
+    cached = { at: Date.now(), rate, system: buildSystem(describe(await fetchCatalog(fetch, rate))) }
   } catch (err) {
     console.error('Could not load catalog from DummyJSON', err.message)
     if (!cached.system) throw err
@@ -69,6 +74,12 @@ export async function handleChat(payload) {
     Array.isArray(context.cart) && context.cart.length
       ? `Cart: ${context.cart.slice(0, 20).map((c) => `${Number(c.quantity) || 1}× ${String(c.name).slice(0, 80)}`).join('; ')}`
       : 'Cart is empty.',
+    Array.isArray(context.orders) && context.orders.length
+      ? `Recent orders:\n${context.orders.slice(0, 5).map((o) => `- ${String(o.id).slice(0, 30)}: ${String(o.status).slice(0, 30)}, placed ${String(o.placedAt).slice(0, 30)}, ${o.status === 'Delivered' ? 'delivered' : 'expected'} ${String(o.eta).slice(0, 40)}, ${String(o.total).slice(0, 20)}, items: ${(Array.isArray(o.items) ? o.items : []).slice(0, 6).map((n) => String(n).slice(0, 60)).join(', ')}`).join('\n')}`
+      : context.userName ? 'No orders yet.' : '',
+    Array.isArray(context.recentlyViewed) && context.recentlyViewed.length
+      ? `Recently viewed: ${context.recentlyViewed.slice(0, 8).map((n) => String(n).slice(0, 80)).join('; ')}`
+      : '',
     context.page ? `Currently viewing: ${String(context.page).slice(0, 120)}` : '',
   ].filter(Boolean).join('\n')
 

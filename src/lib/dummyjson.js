@@ -12,16 +12,16 @@ export const CATEGORY_MAP = {
 }
 export const categories = Object.values(CATEGORY_MAP)
 
-// DummyJSON prices are in US dollars. We show naira, so convert at a fixed demo rate
-// and round to the nearest ₦500 so prices look like real shelf prices.
-export const USD_TO_NGN = 1500
-const toKobo = (usd) => Math.round((usd * USD_TO_NGN) / 500) * 500 * 100
+// DummyJSON prices are in US dollars. We show naira, converted at the day's exchange rate
+// (fetched by the server from /api/rate), rounded to the nearest ₦500 like real shelf prices.
+export const USD_TO_NGN = 1500 // fallback when the live rate can't be loaded
+const toKobo = (usd, rate) => Math.round((usd * rate) / 500) * 500 * 100
 
 export const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-export function mapProduct(p) {
-  const priceKobo = toKobo(p.price)
-  const compareAtPriceKobo = p.discountPercentage >= 5 ? toKobo(p.price / (1 - p.discountPercentage / 100)) : null
+export function mapProduct(p, rate = USD_TO_NGN) {
+  const priceKobo = toKobo(p.price, rate)
+  const compareAtPriceKobo = p.discountPercentage >= 5 ? toKobo(p.price / (1 - p.discountPercentage / 100), rate) : null
   const reviews = (p.reviews ?? []).map((r) => ({ name: r.reviewerName, rating: r.rating, comment: r.comment, date: r.date }))
   const features = [
     p.brand && `Brand: ${p.brand}`,
@@ -41,12 +41,16 @@ export function mapProduct(p) {
     images: p.images?.length ? p.images : [p.thumbnail],
     category: CATEGORY_MAP[p.category] ?? p.category,
     rating: { stars: Math.round(p.rating * 2) / 2, count: reviews.length },
+    ratingValue: p.rating,
     reviews,
     priceKobo,
     compareAtPriceKobo: compareAtPriceKobo && compareAtPriceKobo > priceKobo ? compareAtPriceKobo : null,
     keywords: [...(p.tags ?? []), p.brand, p.category].filter(Boolean).map((k) => String(k).toLowerCase()),
     description: p.description,
     features,
+    warranty: p.warrantyInformation ?? null,
+    shipping: p.shippingInformation ?? null,
+    weight: p.weight ?? null,
     stock: p.stock ?? 0,
     availability: p.availabilityStatus ?? (p.stock > 0 ? 'In Stock' : 'Out of Stock'),
     isNew: false,
@@ -54,7 +58,7 @@ export function mapProduct(p) {
   }
 }
 
-export async function fetchCatalog(fetchImpl = fetch) {
+export async function fetchCatalog(fetchImpl = fetch, rate = USD_TO_NGN) {
   const lists = await Promise.all(
     Object.keys(CATEGORY_MAP).map(async (slug) => {
       const res = await fetchImpl(`${API_BASE}/products/category/${slug}?limit=0`)
@@ -63,5 +67,5 @@ export async function fetchCatalog(fetchImpl = fetch) {
       return data.products ?? []
     }),
   )
-  return lists.flat().map(mapProduct)
+  return lists.flat().map((p) => mapProduct(p, rate))
 }

@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { MessageCircle, X, Send, Sparkles, Plus, RotateCcw } from 'lucide-react'
+import { MessageCircle, X, Send, Sparkles, Plus, RotateCcw, Scale } from 'lucide-react'
+import { useShopper } from '../context/ShopperContext'
+import { getOrders } from '../lib/db'
+import { formatDate, formatMoney, orderStatus } from '../lib/format'
 import { useProducts } from '../context/ProductsContext'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 import { localReply } from '../lib/localAssistant'
-import { formatMoney } from '../lib/format'
 
 const STORAGE_KEY = 'sn_chat'
 const greeting = { role: 'assistant', content: "Hi! I'm Nova, your TheShopNest shopping assistant. What can I help you find today?" }
-const suggestions = ['Phones under ₦250,000', 'Best laptop for a student', 'Wireless earbuds', 'Do you deliver to Abuja?']
+const suggestions = ['Phones under ₦250,000', 'Compare two iPhones', 'Where is my order?', 'Best laptop for a student', 'Do you deliver to Abuja?']
 
 function MiniProduct({ product }) {
   const { add } = useCart()
@@ -27,15 +29,19 @@ function MiniProduct({ product }) {
   )
 }
 
-// Render assistant text, turning [[product:slug]] tags into product cards.
+// Render assistant text, turning [[product:slug]] tags into product cards
+// and [[compare:a,b]] into a link to the comparison page.
 function MessageBody({ content }) {
   const { bySlug } = useProducts()
-  const parts = content.split(/(\[\[product:[a-z0-9-]+\]\])/g)
+  const parts = content.split(/(\[\[(?:product|compare):[a-z0-9,\s-]+\]\])/g)
   const text = []
   const cards = []
+  let compare = null
   for (const part of parts) {
     const m = part.match(/^\[\[product:([a-z0-9-]+)\]\]$/)
+    const c = part.match(/^\[\[compare:([a-z0-9,\s-]+)\]\]$/)
     if (m) { if (bySlug[m[1]] && !cards.includes(bySlug[m[1]])) cards.push(bySlug[m[1]]) }
+    else if (c) { const slugs = c[1].split(',').map((s) => s.trim()).filter((s) => bySlug[s]); if (slugs.length > 1) compare = slugs.slice(0, 3) }
     else text.push(part)
   }
   const clean = text.join('').replace(/\*\*(.+?)\*\*/g, '$1').replace(/\n{3,}/g, '\n\n').trim()
@@ -43,6 +49,7 @@ function MessageBody({ content }) {
     <>
       {clean && <p className="whitespace-pre-line">{clean}</p>}
       {cards.length > 0 && <div className="mt-2 space-y-2">{cards.map((p) => <MiniProduct key={p.id} product={p} />)}</div>}
+      {compare && <Link to={`/compare?items=${compare.join(',')}`} className="btn-dark mt-2 w-full py-2 text-xs"><Scale className="size-4" /> See full comparison</Link>}
     </>
   )
 }
@@ -58,6 +65,7 @@ export default function ChatWidget() {
   const { items } = useCart()
   const { products } = useProducts()
   const { user } = useAuth()
+  const { recent } = useShopper()
   const { pathname } = useLocation()
   const listRef = useRef(null)
   const inputRef = useRef(null)
@@ -79,13 +87,15 @@ export default function ChatWidget() {
     setLoading(true)
     const firstName = user?.name.split(' ')[0]
     const cart = items.map((i) => ({ name: i.product.name, quantity: i.quantity, priceKobo: i.product.priceKobo }))
+    const orders = user ? getOrders(user.id).slice(0, 5).map((o) => ({ id: o.id, status: orderStatus(o).label, placedAt: formatDate(o.placedAt), eta: formatDate(o.delivery.estimatedDate, { weekday: 'long', day: 'numeric', month: 'long' }), total: formatMoney(o.totals.total), items: o.items.map((i) => i.name) })) : []
+    const recentlyViewed = recent.slice(0, 8).map((p) => p.name)
     let reply
     if (!offline) {
       try {
         const res = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: next.filter((m) => m !== greeting), context: { userName: firstName, cart, page: pathname } }),
+          body: JSON.stringify({ messages: next.filter((m) => m !== greeting), context: { userName: firstName, cart, orders, recentlyViewed, page: pathname } }),
         })
         const data = await res.json().catch(() => ({}))
         if (res.ok) reply = data.reply
@@ -97,7 +107,7 @@ export default function ChatWidget() {
     }
     if (!reply) {
       await new Promise((r) => setTimeout(r, 400))
-      reply = localReply(text, { cart, userName: firstName, products })
+      reply = localReply(text, { cart, userName: firstName, products, orders, recent, signedIn: !!user })
     }
     setMessages((m) => [...m, { role: 'assistant', content: reply }])
     setLoading(false)

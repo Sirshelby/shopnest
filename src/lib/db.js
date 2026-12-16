@@ -17,6 +17,19 @@ async function hash(password, salt) {
 const uid = () => crypto.randomUUID()
 const publicUser = ({ passwordHash, salt, ...u }) => u
 
+// Store staff account for the admin dashboard. Change the password after first sign-in
+// with "Forgot password". With a real backend this would be a role in the database.
+export const ADMIN_EMAIL = 'admin@theshopnest.ng'
+const ADMIN_START_PASSWORD = 'ShopNest2026'
+export const isAdmin = (user) => user?.role === 'admin'
+export async function ensureAdmin() {
+  const users = read(KEYS.users, [])
+  if (users.some((u) => u.email === ADMIN_EMAIL)) return
+  const salt = uid()
+  users.push({ id: uid(), name: 'Store Admin', email: ADMIN_EMAIL, role: 'admin', salt, passwordHash: await hash(ADMIN_START_PASSWORD, salt), createdAt: new Date().toISOString() })
+  write(KEYS.users, users)
+}
+
 export function validatePassword(pw) {
   if (pw.length < 8) return 'Password must be at least 8 characters.'
   if (!/[A-Za-z]/.test(pw) || !/\d/.test(pw)) return 'Use at least one letter and one number.'
@@ -94,6 +107,7 @@ const ordersKey = (userId) => `sn_orders_${userId}`
 export async function placeOrder(userId, order) {
   await delay(700)
   const full = { id: `SN-${Date.now().toString(36).toUpperCase()}`, placedAt: new Date().toISOString(), status: 'Processing', ...order }
+  if (order.payment?.reference && getOrders(userId).some((o) => o.payment?.reference === order.payment.reference)) throw new Error('This payment was already used for an order.')
   write(ordersKey(userId), [full, ...read(ordersKey(userId), [])])
   return full
 }

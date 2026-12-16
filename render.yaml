@@ -12,3 +12,7 @@ services:
         value: "22"
       - key: ANTHROPIC_API_KEY
         sync: false
+      # Optional: turns on real online payments (card, transfer, USSD) at checkout.
+      # Use your sk_test_... key first, then sk_live_... when Paystack approves the business.
+      - key: PAYSTACK_SECRET_KEY
+        sync: false

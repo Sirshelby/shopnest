@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { ShoppingCart, Check } from 'lucide-react'
+import { ShoppingCart, Check, Heart } from 'lucide-react'
+import { useShopper } from '../context/ShopperContext'
 import { useState } from 'react'
 import Rating from './Rating'
 import Price from './Price'
@@ -10,6 +11,9 @@ export default function ProductCard({ product }) {
   const { add } = useCart()
   const toast = useToast()
   const [added, setAdded] = useState(false)
+  const { inWishlist, toggleWishlist } = useShopper()
+  const saved = inWishlist(product.id)
+  const onSave = () => toast(toggleWishlist(product.id) ? 'Saved to your wishlist' : 'Removed from your wishlist')
   const onAdd = () => {
     add(product.id)
     toast(`Added "${product.name}" to cart`)
@@ -17,7 +21,7 @@ export default function ProductCard({ product }) {
     setTimeout(() => setAdded(false), 1500)
   }
   return (
-    <div className="group card flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-lg">
+    <div className="group card relative flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-lg">
       <Link to={`/product/${product.slug}`} className="relative block aspect-square bg-white p-3 sm:p-6">
         <img src={product.image} alt={product.name} loading="lazy" className="size-full object-contain transition duration-300 group-hover:scale-105" />
         <div className="absolute left-3 top-3 flex flex-col gap-1">
@@ -25,6 +29,9 @@ export default function ProductCard({ product }) {
           {product.isNew && <span className="rounded-full bg-brand-100 px-2 py-0.5 text-[11px] font-semibold text-brand-700">New</span>}
         </div>
       </Link>
+      <button onClick={onSave} className={`absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-white/90 shadow-sm ring-1 ring-slate-200 transition sm:right-3 sm:top-3 ${saved ? 'text-red-500' : 'text-slate-400 hover:text-red-500'}`} aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`} aria-pressed={saved}>
+        <Heart className={`size-4 ${saved ? 'fill-current' : ''}`} />
+      </button>
       <div className="flex flex-1 flex-col gap-1.5 border-t border-slate-100 p-3 sm:gap-2 sm:p-4">
         <span className="text-xs font-medium uppercase tracking-wide text-slate-400">{product.category}</span>
         <Link to={`/product/${product.slug}`} className="line-clamp-2 min-h-10 text-[13px] leading-5 sm:text-sm font-medium text-slate-800 hover:text-brand-600">{product.name}</Link>

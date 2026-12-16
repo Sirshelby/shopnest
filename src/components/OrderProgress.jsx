@@ -1,5 +1,6 @@
 const steps = ['Ordered', 'Shipped', 'Out for delivery', 'Delivered']
 export default function OrderProgress({ step }) {
+  if (step < 0) return <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">This order was cancelled. If you paid online, your refund is on its way.</p>
   return (
     <div>
       <div className="relative h-2 rounded-full bg-slate-200">
